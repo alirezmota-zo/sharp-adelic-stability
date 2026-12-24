@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the exact manuscript."
+title: "Sharp adelic stability and cut-invisible arithmetic gaps"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: "2026-12-25"
+repository-code: "https://github.com/alirezmota-zo/sharp-adelic-stability"
+url: "https://github.com/alirezmota-zo/sharp-adelic-stability"
+license: CC-BY-4.0
+keywords:
+  - arithmetic tensor geometry
+  - adelic comparison
+  - Smith normal form
+  - tensor restriction
+  - local-global principle
+  - entropy
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Sharp adelic stability and cut-invisible arithmetic gaps"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint, 25 December 2026. AI assistance disclosed in manuscript."
+  url: "https://github.com/alirezmota-zo/sharp-adelic-stability"

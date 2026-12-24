@@ -1,0 +1,933 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=26mm}
+\hypersetup{pdftitle={Sharp adelic stability and cut-invisible arithmetic gaps},colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfauthor={Ali Reza Motavalli}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\Delta}
+\newcommand{\F}{\mathrm F}
+\newcommand{\e}{\mathrm e}
+\newcommand{\HH}{H_2}
+\newcommand{\J}{\mathbf J}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\avg}{\operatorname{mean}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Var}{\operatorname{Var}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\LARGE\bfseries Sharp adelic stability and cut-invisible arithmetic gaps}
+\author{Ali Reza Motavalli}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study sharp positive gaps in rank-normalized adelic tensor comparison. For integral matrices, a local log-Laplace inequality controls the cumulative Smith spread. We determine the exact minimum and all minimizers at small and large scales, and prove a four-phase minimum over the entire scale axis for every sufficiently large rank, with explicit inverse-rank transition offsets. A separate rational certificate gives the exact rank-five diagram. For weighted shared labels, the minimum has order \(r^{-1}t\log(1/t)\log\log(1/t)\) uniformly in rank; for a three-site weighted \(W\) family we obtain a sharp two-term expansion. On a noncollinear triangle, we construct two tensors with identical norm, absolute Schmidt and integer Smith spectra on every cut, and geometric value, yet strictly different local values. Their complex asymptotic conversion rate is one, whereas for binary weights with a unique unit label, exact integral unit-content conversion has rate zero. For every fixed single-prime-power alphabet we determine the entire optimal rate--scalar-valuation frontier, with matching exact integral constructions; for weights \((1,p^m)\) the full-rate cost is \(m/2\) per input copy. A fixed shared-tag construction with signed B\'ezout recombination attains the individual optimal valuation costs simultaneously for arbitrary integer alphabets, and determines their exact asymptotic scalar-one threshold. The same gluing yields an arbitrary-party local--global restriction principle, with explicit valuation and amortized tag overhead. We use the existing adelic functional axioms and classical entropy, prime-counting and progression-free estimates. Exact certificates and machine-checked auxiliary inequalities accompany the written proofs.
+\end{abstract}
+
+\section{Introduction}
+The simultaneous adelic comparison of \cite{openai} assigns geometric and local values to a placed tensor. For a matrix placed at two sites, the geometric value is a distance times the logarithm of rank, and the local values at a prime are log-Laplace transforms of Smith valuations. The question here is quantitative: after subtracting the inevitable rank contribution at infinity, how close can a nontrivial integral matrix come to equality? Does a small gap force arithmetic rigidity, and how does that answer change with scale?
+
+There are two distinct answers. Arbitrary integral matrices can approach equality at order \(t\) using scaled orthogonal integer blocks. In contrast, diagonal matrices, and their higher-order analogues consisting of weighted shared labels, cannot exploit this orthogonal mechanism. Their best nonzero gap is larger by a factor comparable to \(\log(1/t)\log\log(1/t)\). The competing archimedean and local requirements produce a genuine precision barrier, uniformly in rank. We also obtain the first two asymptotic terms for the normalized gap of an actual weighted \(W\) family, and exhibit a noncollinear cut-invisible local contrast with consequences for exact integral conversion.
+
+For matrices we prove an inverse inequality in the full ratio of largest to smallest Smith factor, not just the loss at a chosen prime. Together with integrality of maximal minors it reduces the smallest gaps at sufficiently small scale to primitive scaled orthogonal matrices. At large scales a unit shear or a duplicated basis row or column wins. Rank five already exhibits four types of minimizer: a scaled Hadamard block, two smaller Hadamard blocks, one smaller block, and a shear. We give an exact finite certificate excluding all competing Smith profiles, and an analytic proof that the three crossings are uniquely ordered. Beyond rank five, we prove a uniform exact four-phase law for all sufficiently large ranks and all scales, without numerical enumeration. Its proof uses concentration of finite Smith valuation exceptions, integrality of the norm increments, and a separate argument for scale tending to zero. Three transition locations are asymptotic to one with explicit inverse-rank offsets. A narrow intermediate class, absent from the fixed-scale limit, appears in the resulting phase window.
+
+The three-site results reveal a different obstruction: identical integral cut spectra, absolute Schmidt spectra, norm and geometric value can hide strictly different prime-local values. For the weighted triangle and the two shared labels we determine the exact conversion-rate--scalar-valuation frontier simultaneously at every prime, and the precise asymptotic threshold for scalar-one integral conversion. The field conversion rate alone cannot see these costs. A shared-tag construction with signed B\'ezout coefficients yields a general local--global gluing theorem for arbitrary multipartite tensors with synchronized local restrictions, including a regularized version with vanishing tag overhead.
+
+The relevant comparison formula, direct-sum rule, Smith normal form and standard norm inequalities are existing inputs. Our contribution is their finite-scale inverse and sharp minimization, the cut-invisible obstruction and exact operational frontiers, and the arithmetic gluing principle. The finite interval certificate in Section~\ref{sec:rankfive} establishes strict comparisons over intervals, rather than inferring a theorem from a sampled numerical graph. Section~\ref{sec:proofmap} distinguishes formally checked lemmas from written proofs and external inputs.
+
+\section{Exact setup and inverse bounds}
+All logarithms are natural. Let \(A\) be a nonzero rectangular integral matrix of rank \(r\), placed at two sites of distance \(d>0\). Let \(s_1\mid\cdots\mid s_r\) be its positive Smith invariant factors, put \(s=\|A\|_{\F}^2\), \(D=\prod_i s_i\), and \(t=\lambda/d>0\). The scalar and direct-sum rules in \cite[Definition 1.2 and Theorem A.3]{openai}, and invariance under integral unimodular transformations, give
+\[
+ H(A)=d\log r,\qquad
+ P_{\lambda,p}(A)=d\log\sum_{i=1}^r p^{-t v_p(s_i)} .
+\]
+These values do not depend on a choice of supported local realization. We study
+\begin{equation}\label{eq:delta}
+ \D(A,t)=\frac12\log(s/r)
+ +\frac1t\sum_p\log\left(\frac1r\sum_{i=1}^r p^{-t v_p(s_i)}\right).
+\end{equation}
+The sum has finite support. This is the original adelic gap with the rank term \(\frac12\log r\) subtracted. Dividing by the common divisor \(s_1\) preserves it, by the product formula. We call the resulting matrix primitive; then \(s_1=1\). Zero rows or columns, signed row and column permutations, and multiplication by a nonzero integer do not change the gap. Equivalence of minimizers below is understood via primitive representatives with zero padding and signed permutations allowed.
+
+\begin{lemma}[Exact decomposition]\label{lem:decomp}
+Let \(\sigma_i>0\) be the nonzero singular values of \(A\). With \(M_{JK}\) ranging over maximal order-\(r\) minors, define
+\[
+ Q=\sum_{J,K}(M_{JK}/D)^2,\qquad
+ G=\tfrac12\log(s/r)-\tfrac1r\sum_i\log\sigma_i .
+\]
+Then \(Q\) is a positive integer and
+\begin{align}
+ \D(A,t)&=G+\tfrac1{2r}\log Q+\sum_p J_p,\label{eq:split}\\
+ J_p&=\tfrac1t\left[\avg_i z_i+\log\avg_i e^{-z_i}\right],
+ \qquad z_i=t(\log p)v_p(s_i).
+\end{align}
+Every summand is nonnegative. The sum of the first two terms is
+\[
+ \frac1{2r}\log\frac{s^r}{r^rD^2}.
+\]
+It is either zero, or at least \(\frac1{2r}\log(1+1/(r^rD^2))\). It is zero exactly when, after removing zero rows and columns, \(A\) is square and \(AA^{\mathsf T}=cI_r\) for some positive integer \(c\).
+\end{lemma}
+\begin{proof}
+Determinantal divisors give \(D\mid M_{JK}\). The singular-value version of Cauchy--Binet gives \(\prod_i\sigma_i^2=D^2 Q\). Insert this and \(\sum_p(\log p)\sum_i v_p(s_i)=\log D\) in \eqref{eq:delta}. Jensen's inequality gives \(J_p\ge0\) and AM--GM gives \(G\ge0\), with equality precisely for constant valuations and constant singular values, respectively. The discrete bound follows from \(s^r-r^rD^2\) being a positive integer when nonzero.
+
+If \(Q=1\), exactly one maximal minor is nonzero. Every row outside its row basis is zero, since its coefficients in that row basis are ratios of replacement minors of the same columns. The same argument for columns proves the square-block assertion. Conversely a square block with equal nonzero singular values has \(G=0\) and \(Q=1\).
+\end{proof}
+
+\begin{remark}[Discrete Hadamard tangents]
+Let \(m\ge1\) be integer. Choose a nonzero order-\(r\) minor with positive integer squared row norms \(z_i\). By Hadamard and the determinantal divisor, \(2\log D\le\sum_i\log z_i\), and \(\sum_i z_i\le s\). Concavity on the integer lattice gives \(\log z\le\log m+(z-m)\log((m+1)/m)\) for every positive integer \(z\), since no positive integer lies strictly between \(m\) and \(m+1\). Hence
+\[
+ 2\log D-r\log m\le(s-mr)\log((m+1)/m).
+\]
+For \(m\ge2\) the same argument with the integer secant from \(m-1\) to \(m\) gives the upper bound \((s-mr)\log(m/(m-1))\) as well. At \(m=1,D=4\), the first inequality directly rules out \(s=r+3\); at \(m=4,D=2^{r-1}\), the second rules out \(s<4r-4\), since \((4/3)^5>4\). The later argument using the odd support also gives the equality classification needed for the phase theorem.
+\end{remark}
+
+For \(r\ge2\) put
+\begin{equation}\label{eq:f}
+ f_r(u)=u/r+\log((r-1+e^{-u})/r).
+\end{equation}
+\begin{lemma}[Sharp integer spread and real spread]\label{lem:floor}
+For real \(u>0\) and integers \(v_1\le\cdots\le v_r\) of spread \(m=v_r-v_1\), put \(F=\avg_i uv_i+\log\avg_i e^{-uv_i}\). Then
+\[
+ F\ge m f_r(u),\qquad F\ge \frac2r\log\cosh(um/2).
+\]
+The minimum positive \(F\) over integer vectors is \(f_r(u)\), attained exactly by a single high value one unit above the other \(r-1\), up to translation. At fixed integer spread \(m\), the exact minimum is
+\[
+ \min_{0\le j\le m,\ j\in\Z}
+ \left\{\frac{um+(r-2)uj}{r}
+ +\log\frac{1+e^{-um}+(r-2)e^{-uj}}{r}\right\}.
+\]
+The real-spread inequality holds also for arbitrary real intermediate values.
+\end{lemma}
+\begin{proof}
+Subtract \(v_1\), and write \(g_j=v_{j+1}-v_j\). For \(z_i=u\sum_{j<i}g_j\), the mixed partial derivative of \(F(g)\) in \(g_j,g_k\) is \(u^2\) times the covariance of the nested indicators \(1_{i>j},1_{i>k}\) in the probability distribution proportional to \(e^{-z_i}\). This is nonnegative. Integrating the mixed derivative over the rectangle \(sg+vh\), \(0\le s,v\le1\), gives \(F(g+h)-F(g)-F(h)+F(0)=\int_0^1\int_0^1\sum_{j,k}g_jh_k F_{jk}(sg+vh)\,ds\,dv\ge0\); since \(F(0)=0\), this proves superadditivity.
+
+A unit step contributes \(b(a,u)=au+\log(1-a+ae^{-u})\) with \(a=(r-j)/r\). This is strictly concave in \(a\) for \(u>0\), so its minimum on \([1/r,1-1/r]\) is at an endpoint. Since
+\[
+ \partial_u b(a,u)=\frac{a(1-a)(1-e^{-u})}{1-a+ae^{-u}},
+\]
+the smaller \(a\) gives the smaller value at reflected endpoints \(a,1-a\), strictly so if \(a<1/2\). Thus each step costs at least \(f_r(u)>0\), which proves the first bound and the minimum positive equality statement.
+
+At fixed endpoints \(0,um\), consider the empirical counts of the \(r-2\) other values in the discrete levels \(0,u,\ldots,um\). The objective is concave on the simplex of counts; a minimizing vertex puts them all at one level. With arbitrary real interior values, convexity in the coordinates and the vanishing gradient at their equal value \(z_*=\log(2/(1+e^{-um}))\) give the exact continuous minimum \(2\log\cosh(um/2)/r\). For \(r=2\) the endpoint formula is immediate.
+\end{proof}
+
+\begin{theorem}[Cumulative finite-scale inverse]\label{thm:inverse}
+For every integral matrix of rank \(r\ge2\),
+\begin{equation}\label{eq:inverse}
+ \D(A,t)\ \ge\
+ \frac{f_r(t\log2)}{t\log2}\log(s_r/s_1).
+\end{equation}
+If
+\[
+ 0\le \D(A,t)<\min\left\{t^{-1}f_r(t\log2),\
+                    \tfrac12\log(1+1/r)\right\},
+\]
+the primitive matrix is a signed partial permutation. In particular, zero gap occurs exactly for these matrices up to common scalar. The smallest positive gap for rank two is exactly the minimum in braces. In rank one it is \(\frac12\log2\) for every \(t\).
+\end{theorem}
+\begin{proof}
+The function \(f_r\) is strictly convex in \(u\), vanishes at zero, and is positive for \(u>0\), so \(f_r(u)/u\) increases. Sum the first spread bound of Lemma~\ref{lem:floor} at every prime and use \(\sum_p(v_p(s_r)-v_p(s_1))\log p=\log(s_r/s_1)\). A nonconstant Smith list costs at least \(f_r(t\log2)/t\); for a constant primitive Smith list the gap is \(\frac12\log(s/r)\). A nonzero order-\(r\) determinant has a nonzero matching term, requiring at least \(r\) nonzero entries. Equality \(s=r\) therefore requires exactly \(r\) entries of magnitude one on distinct rows and columns. Otherwise \(s\ge r+1\). The rank-two Hadamard block
+\[
+ H_2=\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\]
+realizes \(f_2(t\log2)/t\); the shear \(I_2+E_{12}\) realizes the other bound. For rank one the primitive Smith list is \(1\), so \(s=2\) realizes the smallest positive gap.
+\end{proof}
+
+\begin{remark}[Why scale matters]
+At first order, \(J_p\to0\) for a fixed matrix. The primitive matrix \(\diag(N,N+1)\) has archimedean plus minor term \(\frac12\log(1+1/(2N(N+1)))\to0\), but Smith spread \(N(N+1)\to\infty\). Thus that first-order deficit alone cannot yield the multiplicative stability in \eqref{eq:inverse}.
+\end{remark}
+
+\section{The minimum at small scale}\label{sec:small}
+Let \(\delta_r(t)\) denote the infimum of strictly positive \(\D(A,t)\) over integral matrices of rank \(r\). Existence at all positive scales is proved in Section~\ref{sec:finite}. Write \(x=t\log2\), \(H_4=H_2\otimes H_2\), and
+\[
+ B_r=2^{\lceil 12r^2/(r-1)\rceil},\qquad
+ \epsilon_r=\frac1{2r}\log(1+1/(r^r B_r^{2(r-1)})).
+\]
+
+\begin{theorem}[Exact small-scale minimum and rigidity]\label{thm:small}
+For \(r\ge2\), if \(0<x<\min(1,\epsilon_r/(2\log2))\), the infimum is a minimum, given in the following table. All minimizing primitive matrices, modulo signed permutations and zero padding, are precisely the listed representatives.
+\[
+\begin{array}{c|c|c}
+r& t\delta_r(t) &\text{representative}\\ \hline
+2,4,6,8 &\log\cosh(x/2)& H_2^{\oplus r/2}\\
+3 &\log(1+\tfrac23(\cosh(t\log3)-1))&3I_3-2\J_3\\
+\text{odd }r\ge5,\ \text{even }r\ge10
+ &\log(1+\tfrac2r(\cosh x-1))&H_4\oplus2I_{r-4}
+\end{array}
+\]
+Here \(\J_3\) is the all-ones matrix. The cutoff is sufficient, not claimed sharp.
+\end{theorem}
+
+\begin{proof}
+Each listed block is primitive and scaled orthogonal. The first has Smith factors \(1,2\) in equal numbers; the third has \(1,2,\ldots,2,4\), since the Smith transformations of \(H_2\) tensor to those of \(H_4\). The rank-three block has determinant of magnitude \(27\), a unit entry, and gcd of order-two minors \(3\) (its adjugate is, up to sign, \(3(3I_3-2\J_3)\)). Its Smith list is \(1,3,9\). These give the displayed candidate values. For every rank at least one such candidate has \(\D\le2x^2/t=2x\log2\): its centered log valuation is symmetric and bounded in magnitude by \(2x\), and \(\log\cosh(2x)\le2x^2\).
+
+For \(0<x\le1\), \(f_r''(x)=b(1-b)\) for \(b=e^{-x}/(r-1+e^{-x})\), so \(f_r(x)\ge (r-1)x^2/(2er^2)\). The cumulative inverse implies \(s_r\le B_r\) for any primitive competitor below the candidate bound, because \(4e<12\). Hence \(D\le B_r^{r-1}\). If its archimedean plus minor term is positive, Lemma~\ref{lem:decomp} gives at least \(\epsilon_r\), greater than \(2x\log2\) in the stipulated range. Thus every potential minimizer is a square block \(AA^{\mathsf T}=c I\).
+
+For such a block, \(A^{\mathsf T}=cA^{-1}\). Writing an integral Smith decomposition and reversing the reciprocals gives \(s_i s_{r+1-i}=c\), since \(cA^{-1}\) is integral. In particular \(s_r=c\). For \(p\mid c\), let \(m=v_p(c)\); the centered valuations \(v_p(s_i)-m/2\) are symmetric and include the endpoints \(\pm m/2\). Thus
+\[
+ tJ_p=\log\avg_i\cosh\big(t(\log p)(v_p(s_i)-m/2)\big).
+\]
+If \(m\) is odd, \(r\) is even and every centered absolute value is at least \(1/2\), so the value is at least \(\log\cosh(x/2)\). Equality requires \(p=2,m=1\) and balanced endpoints. For positive even \(m\), at least two centered absolute values are \(\ge1\), giving at least \(\log(1+2(\cosh x-1)/r)\). Equality requires \(p=2,m=2\) and all intermediate centered values zero. Each active prime contributes strictly positively, so the minimizing Smith patterns consist of one prime only. Since \(c=1\) gives zero gap, at least one prime is needed. For odd rank only the even branch can occur. At rank three, \(c\) is a square by the determinant, and if \(4\mid c\), three squares summing to zero modulo \(4\) force every entry even, contrary to primitivity. The base prime is therefore at least \(3\), giving the rank-three bound attained above. In even ranks compare \(C=\cosh(x/2)>1\) with \(1+4(C^2-1)/r\); the second is smaller precisely when \(C<r/4-1\). For \(r\le8\) the first wins, and for \(r\ge10\), \(x<1\) gives \(C<1.5\le r/4-1\).
+
+For the equality classification in the \(c=2\) case, every row has two nonzero unit entries. Their supports are disjoint or identical because intersections of size one contradict orthogonality. Column norms force exactly two rows per identical support, giving \(H_2\) blocks after signed permutations. In the \(c=4\) case each row is a singleton of magnitude two or four units. Rank one modulo two (from the Smith list) forces identical supports for all four-unit rows; there are four such rows by column norms. The resulting order-four Hadamard block is unique under signed permutations: normalize the first row and column, then every remaining row has two minus signs in the last three positions, all with distinct locations of the plus sign. The remaining rows and columns are \(2I\).
+
+For \(r=3,c=9\), a singleton of magnitude three would leave a two-dimensional norm-nine integer block, necessarily singleton rows as \(9\) has no two-square decomposition with both nonzero. This contradicts primitivity. Every row and column therefore has magnitudes \(1,2,2\). Move the unit entries to the diagonal and set them positive. Writing off-diagonal entries as \(2a_{ij}\) with \(a_{ij}\in\{\pm1\}\), orthogonality for distinct \(i,j,k\) gives \(2a_{ij}+2a_{ji}+4a_{ik}a_{jk}=0\). So \(a\) is symmetric off the diagonal and the triangle product is \(-1\). Simultaneous row and column sign changes make every off-diagonal entry negative, yielding \(3I_3-2\J_3\).
+\end{proof}
+
+\section{A uniform large-scale theorem}
+Define \(t_*>0\) by
+\begin{equation}\label{eq:threshold}
+ \log2-\tfrac12=(1-2^{-t_*})/t_* .
+\end{equation}
+The right side is \(\int_0^{\log2}e^{-ts}\,ds\), strictly decreasing from \(\log2\) to zero. The elementary bounds \(2/3<\log2<111/160\) from the atanh series give \(5<t_*<6\). For orientation only, \(t_*\simeq5.01756\).
+
+\begin{theorem}[Exact large-scale minimum]\label{thm:large}
+For all \(r\ge2\) and \(t\ge t_*\),
+\[
+ \delta_r(t)=\tfrac12\log(1+1/r).
+\]
+Every primitive minimizer is a signed/permuted identity with one extra unit entry, either an off-diagonal shear, an extra row into a matched column, or an extra column into a matched row. Zero padding is allowed. The threshold \(t_*\) is sharp for the sufficient comparison of the local Smith floor \(f_r(t\log 2)/t\) with the shear gap uniformly over ranks; it is not asserted sharp for the global matrix minimization.
+\end{theorem}
+\begin{proof}
+Put \(q=1-2^{-t}\), \(a=1/r\in(0,1/2]\), and
+\[
+ g(a)=a\log2+t^{-1}\log(1-qa)-\tfrac12\log(1+a).
+\]
+For \(t\ge t_*\), \(g(0)=0\) and \(g'(0)=\log2-q/t-1/2\ge0\). The sign of
+\[
+ g''(a)=\frac{1}{2(1+a)^2}-\frac{q^2}{t(1-qa)^2}
+\]
+switches at most once from positive to negative, since \((1-qa)/(1+a)\) strictly decreases, and \(g''(0)>0\) since \(t\ge5\). Consequently \(g\) increases strictly initially and then has at most one switch to decrease, so its minimum on the interval is at an endpoint. At \(t=5\) direct substitution gives \(10g(1/2)=\log(1089/972)>0\). Convexity of \(f_2\) shows \(f_2(t\log2)/t\) increases with \(t\), so the endpoint is also positive for all \(t\ge t_*\). It follows that \(g(a)>0\) for every \(a>0\). Nonuniform Smith lists are excluded by Theorem~\ref{thm:inverse}. For \(t<t_*\), \(g'(0)<0\), so this particular floor fails to exceed the shear at sufficiently large ranks.
+
+A uniform primitive Smith list has all factors \(1\), and the gap is \(\frac12\log(s/r)\). The positive minimum is attained at \(s=r+1\) by a shear. Any rank-\(r\) matrix of that norm has exactly \(r+1\) unit entries, since a matching requires \(r\) nonzeros and one entry of magnitude at least two would require \(s\ge r+3\). Normalize a nonzero matching to the identity. The extra entry has precisely the three stated possibilities; if both row and column were new, the rank would increase. Each case has a unit maximal minor and thus uniform Smith factors. Sign changes preserving the original matching normalize the extra sign.
+\end{proof}
+
+\section{All scales and an exact finite phase diagram}\label{sec:finite}
+\begin{theorem}[Finite lower envelope]\label{thm:envelope}
+For fixed rank \(r\), \(\delta_r(t)\) is attained at every \(t>0\). A single finite set of primitive matrices, independent of \(t\), gives its full lower envelope, including all minimizers up to the stipulated equivalences. Only finitely many transition scales between distinct analytic deficit functions are possible.
+\end{theorem}
+\begin{proof}
+Rank one is settled. For \(r\ge2\), a shear gives the positive constant \(\delta_0=\frac12\log(1+1/r)\). For \(t\ge t_0>0\), consider primitive positive competitors \(\D\le\delta_0\). Put
+\[
+ C_0=f_r(t_0\log2)/(t_0\log2),\quad
+ B=\lceil e^{\delta_0/C_0}\rceil,\quad
+ S=\lceil(r+1)B^{2(r-1)/r}\rceil.
+\]
+The inverse gives \(s_r\le B\), \(D\le B^{r-1}\), and the decomposition gives \(s\le rD^{2/r}e^{2\delta_0}\le S\). The integral array has at most \(S\) nonzero entries, so after deleting zero rows and columns both dimensions are at most \(S\), and entries are bounded by \(\sqrt S\). This finite enumeration suffices on \([t_0,\infty)\). Choose \(t_0\) strictly inside the small-scale range of Theorem~\ref{thm:small}; append its minimizing representative. This proves the uniform all-scale existence and finite envelope.
+
+For a pair \(A,B\), take \(P\) the union of active primes. Equality of their functions is equivalent to
+\[
+ s_A^{t/2}\prod_{p\in P}\sum_i p^{-t v_p(s_i(A))}
+ -
+ s_B^{t/2}\prod_{p\in P}\sum_i p^{-t v_p(s_i(B))}=0.
+\]
+The left side is a finite exponential polynomial \(\sum_j c_j e^{\alpha_j t}\) with integer \(c_j\) and exponents of form \(\alpha_j=\frac12\log s-\log N\), \(N\) positive integer. Equal exponents are identified by exact comparison of \(s/N^2\). If the resulting polynomial is nonzero with \(M\) distinct exponents, it has at most \(M-1\) distinct real zeros: divide by the exponential of its least exponent, differentiate, and apply induction and Rolle's theorem. Identically equal functions need not be distinguished. There are finitely many potential crossings, and the ordering is constant between them by continuity.
+\end{proof}
+The enumeration is an existence argument, not an efficient procedure or a claim of exact root isolation for arbitrary exponential polynomials.
+
+\subsection{Rank five: four phases}\label{sec:rankfive}
+\begin{theorem}[Exact rank-five phase diagram]\label{thm:five}
+Let \(u=2^{-t}\). Define the four realizable gap functions
+\begin{align*}
+ d_0(t)&=\tfrac12\log(20/5)+t^{-1}\log((1+3u+u^2)/5),
+ & W_0&=H_4\oplus2I_1,\\
+ d_1(t)&=\tfrac12\log(9/5)+t^{-1}\log((3+2u)/5),
+ & W_1&=H_2\oplus H_2\oplus I_1,\\
+ d_2(t)&=\tfrac12\log(7/5)+t^{-1}\log((4+u)/5),
+ & W_2&=H_2\oplus I_3,\\
+ d_3(t)&=\tfrac12\log(6/5),
+ & W_3&=I_5+E_{12}.
+\end{align*}
+Then \(\delta_5(t)=\min_{0\le i\le3}d_i(t)\). There are exactly three transition scales \(\tau_{01}<\tau_{12}<\tau_{23}\), the respective unique positive roots of \(d_0=d_1,d_1=d_2,d_2=d_3\), with
+\[
+ 0<\tau_{01}<3/5<\tau_{12}<1<\tau_{23}<6.
+\]
+The four listed representatives successively minimize on the four open intervals, up to the equivalences above; in the final interval the two rectangular types of Theorem~\ref{thm:large} also minimize. At a crossing exactly the adjacent types minimize.
+\end{theorem}
+
+\begin{proof}
+We reduce all matrices, including rectangular ones, to 38 nonuniform Smith profiles and use one exact rational interval certificate, whose algorithm and complete source are specified below.
+
+\medskip\noindent\textbf{Step 1: a uniform Smith spread bound.}
+Set \(R=s_5\) after primitive normalization. For a competitor no worse than the four displayed candidates, \eqref{eq:inverse} gives \(C(t)\log R\le\min_i d_i(t)\), where \(C(t)=f_5(t\log2)/(t\log2)\). Both \(C(t)\) and all \(d_i(t)\) are nondecreasing, by log-mgf convexity and the vanishing of the centered log-mgf at zero. For \(t\le1/16\), write \(x=t\log2<1/20\). The candidate \(W_0\) has \(td_0\le x^2\cosh x/5\), from \(\log(1+y)\le y\) and the cosh series. Also \(f_5(x)\ge2e^{-x}x^2/25\) by integrating \(f_5''\ge4e^{-x}/25\) on \([0,x]\). Hence
+\[
+ \log R\le\tfrac52e^x\cosh x\log2
+ \le\tfrac52(20/19)^2\log2 < \tfrac{14}{5}\log2 <\log7.
+\]
+For \(t\in[1/16,6]\), the certificate covers the interval by 39 closed subintervals \([a,b]\) and verifies \(\min_i d_i(b)<C(a)\log7\) on each, using rational enclosures. For \(t\ge6\) Theorem~\ref{thm:large} gives \(R=1\) for minimizers. Thus \(R\le6\).
+
+\medskip\noindent\textbf{Step 2: finite profile elimination.}
+For \(R=1\), the positive minimum is \(d_3\). For \(R=2,3,5\) there are four binary nondecreasing valuation profiles per prime, with first entry zero and last entry one. For \(R=4\) there are ten nondecreasing ternary profiles with endpoints \(0,2\). For \(R=6\) there are sixteen pairs of binary profiles, one at \(2\), one at \(3\); independent nondecreasing order at each prime gives the divisibility chain. Thus precisely 38 nonuniform profiles are possible. Each profile fixes \(D\), and \(s^5\ge5^5D^2\) by Lemma~\ref{lem:decomp}. Let \(s_{\min}\) be the smallest integer satisfying this inequality; replacing the actual norm by \(s_{\min}\) yields a lower function, strictly increasing in \(s\) with fixed valuations. Three profiles have \(s_{\min}\) attained by \(W_0,W_1,W_2\), respectively, with
+\[
+\begin{array}{c|ccc}
+ &s_{\min}&D& v_2\\\hline
+ W_0&20&32&(0,1,1,1,2)\\
+ W_1&9&4&(0,0,0,1,1)\\
+ W_2&7&2&(0,0,0,0,1)
+\end{array}
+\]
+and no other active prime. The remaining 35 profiles are excluded as follows. Precisely one other profile has zero archimedean lower gap, namely \(v_2=(0,0,1,2,2)\), \(s_{\min}=20,D=32\). Its centered log-mgf is \(\log(1+\frac45(\cosh x-1))\), strictly above \(W_0\) for \(t>0\). For every other unwanted profile the positive constant \(\frac1{10}\log(s_{\min}^5/(5^5D^2))\) is verified larger than the candidate upper value at \(t=10^{-4}\), excluding it for \(t\le10^{-4}\) by monotonicity. On \([10^{-4},6]\), the certificate covers the interval by 205 closed subintervals and checks each unwanted lower function at the left endpoint exceeds the smallest candidate upper value at the right endpoint. Monotonicity of each lower function follows by the same convex log-mgf argument, regardless of whether that profile's lower norm is actually realizable. This proves the envelope identity.
+
+\medskip\noindent\textbf{Step 3: crossings.}
+Write \(d_i=c_i+t^{-1}L_i(t)\), where \(c_i=\frac1{10}\log(s_i^5/(5^5D_i^2))\) denotes the constant term and \(L_i\) the centered log-mgf (\(L_3=0\)); here \(s_i,D_i\) refer to the norm and product for candidate \(W_i\), not to individual Smith factors. The second derivative \(L_i''\) equals \((\log2)^2\) times the tilted integer valuation variance. The variances of \(W_0,W_1\) are respectively
+\[
+ \frac{3u+4u^2+3u^3}{(1+3u+u^2)^2},\qquad \frac{6u}{(3+2u)^2}.
+\]
+Their difference is strictly positive: after clearing the positive denominators and dividing by \(u\), the numerator is
+\[
+ 21+36u+21u^2+16u^3+6u^4.
+\]
+The tilted high probabilities of \(W_1,W_2\) are \(2u/(3+2u)\) and \(u/(4+u)\), strictly ordered and at most \(2/5\); thus their Bernoulli variances are strictly ordered. The variance of \(W_2\) is positive, and \(W_3\)'s is zero. Each consecutive difference \(L_i-L_{i+1}\) is strictly convex and vanishes at zero. Hence each \(d_i-d_{i+1}\) strictly increases. The limits at zero are negative: \(c_0=0<c_1\), \(9^5<4\cdot7^5\) gives \(c_1<c_2\), and \(7^5<4\cdot6^5\) gives \(c_2<c_3\). At infinity the limits of consecutive differences are positive by the strictly ordered norms. Each crossing therefore exists uniquely. Exact rational comparisons show \(W_1\) alone wins at \(3/5\), \(W_2\) alone at \(1\), and \(W_3\) alone at \(6\). This orders the crossings as asserted and proves the strict phase law, including the absence of nonadjacent ties.
+
+\medskip\noindent\textbf{Step 4: equality patterns.}
+Strict exclusion and strict increase in \(s\) force one of the displayed winning norm/profile pairs. For \(W_0\), equality \(s^5=5^5D^2\) gives the square scaled orthogonal block of Theorem~\ref{thm:small}; its \(c=4\) equality classification applies without a scale restriction. For \(W_1\), \(9^5<2\cdot5^5\cdot4^2\) implies \(Q=1\), hence a square block. An entry of magnitude at least three is incompatible with rank five at norm-squared nine. An entry of magnitude two leaves at most six nonzeros; after putting a determinant matching on the diagonal at most one off-diagonal remains, so only the diagonal term survives and determinant magnitude is at most two, not four. All nine nonzeros must be unit entries.
+
+Normalize a determinant matching to the identity; the remaining four off-diagonal entries define directed edges. Determinant terms correspond to vertex-disjoint directed cycles with unused vertices fixed. Two distinct three-cycles require at least five edges. A three-cycle and one extra edge allow at most one additional two-cycle, necessarily intersecting it; at most three terms result. A four-cycle gives only two terms. If only two-cycles occur, there are at most two, and intersecting cycles give at most three terms. To reach determinant magnitude four, precisely two disjoint two-cycles with negative products are necessary. This gives \(H_2\oplus H_2\oplus I_1\). For \(W_2\), \(7^5<2\cdot5^5\cdot2^2\) gives \(Q=1\) again. All seven entries are units, and after a matching is normalized there are two edges left. Determinant magnitude two requires a negative-product two-cycle, giving \(H_2\oplus I_3\). For \(W_3\) the norm and Smith argument of Theorem~\ref{thm:large} applies at every scale. This completes the equality classification.
+\end{proof}
+
+\subsection{Exact certificate for the finite step}
+The accompanying \texttt{verify\_rank5\_allscale.py} uses Python integer and \texttt{Fraction} arithmetic exclusively. It constructs the 38 profiles directly and computes each minimal integral \(s\) by comparing integer fifth powers. The two interval covers mentioned above are generated by exact adaptive bisection. To make the numerical part reproducible, we spell out the enclosures. For rational \(z>0\), reduce to \(1\le z\le2\) by powers of two and reciprocity. With \(w=(z-1)/(z+1)\),
+\[
+ \log z=2\sum_{j=0}^{N-1}\frac{w^{2j+1}}{2j+1}+R,\qquad
+ 0\le R\le\frac{2w^{2N+1}}{(2N+1)(1-w^2)}.
+\]
+We take \(N=26\) and round each endpoint outward onto denominator \(10^{22}\). For \(p^{-t}\) enclose \(t\log p\) by these bounds, then bound the exponential of either nonnegative endpoint using its Taylor sum through degree 65, with remainder bounded above by
+\[
+ \frac{x^{66}}{66!}\frac1{1-x/67}\quad (0\le x\le12).
+\]
+The domain bound is tested. Invert positive exponential intervals, round outward, then use monotone interval evaluation of the logarithms and powers. The resulting comparisons certify the full intervals, not merely their endpoints, because the monotonicity established in the proof orders every interior point between these endpoints.
+
+The reproducible output is 39 accepted cells (38 splits) for \(R<7\), and 205 accepted cells (204 splits) for nonwinner exclusion. The script also verifies all small-scale discrete comparisons and the three strict crossing witnesses. It aborts if an interval cannot be certified at its stated cutoff. It is an exact finite rational certificate, not a Lean interval solver. A smaller independent rational test at \(t=3/5\) is included as a regression, not needed by the full theorem.
+
+\section{The large-rank phase diagram at all scales}\label{sec:allrank}
+The exact rank-five diagram is not an isolated finite phenomenon. A different set of four blocks governs \emph{every scale} once rank is sufficiently large. In particular, one intermediate class appears only in a narrow transition window, rather than at a fixed scale separated from the endpoint phases.
+
+\begin{theorem}[Full phase law for sufficiently large rank]\label{thm:allrank}
+There is an integer \(R_*\) such that, for every rank \(r\ge R_*\), the smallest positive gap at every \(t>0\) is the minimum of the following four realizable functions, with \(q=2^t,\ u=1/r\):
+\begin{align}
+ w_0&=t^{-1}\log(1+(q+q^{-1}-2)u), &M_0&=H_4\oplus2I_{r-4},\nonumber\\
+ w_-&=\tfrac12\log(1-u)+t^{-1}\log(1+(q-1)u), &M_-&=H_2\oplus2I_{r-2},\nonumber\\
+ w_+&=\tfrac12\log(1+2u)+t^{-1}\log(1+(q^{-1}-1)u), &M_+&=H_2\oplus I_{r-2},\nonumber\\
+ w_s&=\tfrac12\log(1+u), &M_s&=I_r+E_{12}.\label{eq:fourlarge}
+\end{align}
+All minimizers are exactly the winning types, with the two rectangular variants also allowed for \(M_s\). The four phases occur in the displayed order, with just three transitions. As \(r\to\infty\) their scales satisfy
+\begin{align}
+ \tau_{0,-}(r)&=1-\frac{5}{4(1-\log2)r}+O(r^{-2}),\nonumber\\
+ \tau_{-,+}(r)&=1-\frac{3}{4(5\log2-3)r}+O(r^{-2}),\label{eq:crosslarge}\\
+ \tau_{+,s}(r)&=1+\frac{7}{4(1-\log2)r}+O(r^{-2}).\nonumber
+\end{align}
+At each transition precisely the adjacent types tie. The theorem asserts existence of the rank cutoff, not an explicit value for \(R_*\).
+\end{theorem}
+
+\begin{corollary}[Sharp large-rank limit and eventual exact classes]\label{cor:largerank}
+At every fixed scale \(t>0\),
+\[
+ \lim_{r\to\infty}r\delta_r(t)=
+ \begin{cases}
+ 2(\cosh(t\log2)-1)/t,&0<t\le1,\\
+ 1/2,&t\ge1.
+ \end{cases}
+\]
+For fixed \(0<t<1\), the exact minimizer eventually is \(M_0\); for fixed \(t=1\) it is \(M_+\); for fixed \(t>1\) it is \(M_s\) with the rectangular variants. The class \(M_-\) has a nonzero phase interval of width of order \(1/r\), which collapses at \(t=1\) in the fixed-scale limit.
+\end{corollary}
+
+\subsection{Compactness of the Smith exceptions}
+Let a sequence of positive primitive minimizers have ranks \(r\to\infty\) and scales \(t\to t_0>0\), where \(t\) is restricted to a compact positive interval. (The endpoint \(t\to0\) is handled below.) Put \(R=s_r\) and
+\[
+ F(t)=2(\cosh(t\log2)-1)/t .
+\]
+The realizable \(M_0\) and shear give \(r\D\le\min(F(t),1/2)\). The inverse bound and the uniform limit
+\[
+ r\,\frac{f_r(t\log2)}{t\log2}
+ \longrightarrow
+ \frac{t\log2+2^{-t}-1}{t\log2}>0
+\]
+bound \(R\) independently of \(r\). This limit follows directly by expanding \(\log(1+(2^{-t}-1)/r)\) on the compact interval. All Smith factors now lie in a fixed finite set, so all possible prime valuations and prime support are bounded.
+
+At each prime put \(z_i=t(\log p)v_p(s_i)\). There is a uniform \(K>0\) such that \(|z_i-\bar z|\le K\). Taylor's lower bound \(e^{-y}\ge1-y+e^{-K}y^2/2\) for \(|y|\le K\) gives
+\[
+ tJ_p=\log\avg_i e^{-(z_i-\bar z)}
+ \ge\log(1+e^{-K}\Var(z)/2).
+\]
+Since \(J_p=O(1/r)\), the variance is \(O(1/r)\). A most frequent valuation level has a fixed positive fraction of the entries, because the number of levels is bounded. Using \(\Var(z)=(2r^2)^{-1}\sum_{ij}(z_i-z_j)^2\) and the positive lower separation of distinct \(z\) levels, counting ordered pairs between this most frequent level and its complement gives only \(O(1)\) exceptional entries. This holds at each of finitely many primes. Thus all but \(O(1)\) Smith factors equal one predominant integer \(a\).
+
+After passing to a subsequence we may fix \(a\) and every exception count \(n_{p,k}\) at shift \(k=v_p(s_i)-v_p(a)\ne0\). There are only finitely many possibilities. Set \(D=a^r\mathcal D\), where \(\mathcal D=\prod_{p,k}p^{kn_{p,k}}\) is fixed. Write \(s=ra^2+b\), \(b\in\Z\). The exact identity
+\begin{equation}\label{eq:exceptionraw}
+ r\D=\frac r2\log\frac{s}{ra^2}
+ +\frac rt\sum_p\log\left(1+\frac1r\sum_{k\ne0}n_{p,k}(p^{-tk}-1)\right)
+\end{equation}
+bounds \(b=O(1)\): the second term is bounded, so the first is bounded and exponentiating gives \(s=ra^2+O(1)\). Extract a fixed integer \(b\). Then
+\begin{align}
+ \lim r\D&=\frac{b}{2a^2}+
+       \frac1{t_0}\sum_{p,k}n_{p,k}(p^{-t_0 k}-1),\label{eq:exceptionlimit}\\
+ \lim rJ_p&=\sum_{k\ne0}n_{p,k}\,j_{p,k}(t_0),&
+ j_{p,k}(t)&=k\log p+(p^{-tk}-1)/t.\label{eq:exceptionj}
+\end{align}
+All \(j\) terms with nonzero \(k\) are positive. By nonnegativity of the archimedean and minor terms, their sum is at most \(F(t_0)\) when \(t_0\le1\). Also \(s\ge rD^{2/r}\) gives \(b\ge 2a^2\log\mathcal D\) in the limit.
+
+\subsection{Classifying the limiting profiles at and below scale one}
+Write \(t=t_0,\ x=t\log2\), and \(P(x)=x+e^{-x}-1,\ N(x)=-x+e^x-1\). A single positive or negative shift of one at prime 2 costs \(P(x)/t\) or \(N(x)/t\), respectively; \(tF=P+N\). On \(0<x\le\log2\) we have
+\begin{equation}\label{eq:PandN}
+ 0<P<N<2P,\qquad P(2x)>3P(x),\qquad
+ P(3x/2)>2P(x),\qquad N(3x/2)>2N(x).
+\end{equation}
+For the first inequality differentiate \(N-P\), and note that \(N-2P\) has derivative \((e^x-1)(e^x-2)/e^x<0\) on the open interval and vanishes at zero. The derivative of \(P(2x)-3P(x)\) is \((1-e^{-x})(2e^{-x}-1)>0\) there. For \(B(x)=P(3x/2)-2P(x)\), \(B'(x)=2v-\frac32v^{3/2}-\frac12\) with \(v=e^{-x}\in[1/2,1]\). This is strictly concave in \(v\), zero at \(1\) with derivative \(-1/4\) there, so its nonnegative set is an interval containing a left neighborhood of \(1\). Consequently \(B\) first increases and may then decrease, and its minimum is at an endpoint. Since \(B(0)=0\) and \(B(\log2)=1/(2\sqrt2)-(\log2)/2>0\), \(B(x)>0\) on the positive interval. Here \(\log2<111/160<1/\sqrt2\). Finally, the series of \(N\) with positive coefficients gives \(N(3x/2)>(3/2)^2N(x)>2N(x)\).
+
+Both \(P,N\) strictly increase for \(x>0\). Thus \eqref{eq:PandN}, \(tF<3P\) and \(tF<2N\) exclude every shift of magnitude at least two and every positive shift at \(p\ge5\). Every negative shift at \(p\ge3\) costs more than \(F\), because \(\log3>\frac32\log2\). A positive shift at \(3\) costs more than \(2P(x)/t\) and cannot combine with another exception. The possible profiles are exactly the following list of candidates (not all asserted realizable): no shift; one or two positive shifts at 2; one positive shift at 3; one negative shift at 2; or one each of positive and negative shifts at 2. Primitivity forces \(a=1\) if there is no negative shift; when there is a negative shift it forces \(a=2\), since any other predominant prime power could not be reduced to a unit among the exceptions.
+
+For \(a=1\), one positive shift at 2 gives \(D=2\), hence \(b\ge2\), because \(2\log2>1\). Two give \(D=4\), hence \(b\ge3\); one at 3 gives \(D=3\), hence \(b\ge3\). Their limiting gaps in \eqref{eq:exceptionlimit} are bounded below respectively by
+\begin{equation}\label{eq:rarehigh}
+ 1-\frac{1-2^{-t}}t,\quad
+ \frac32-2\frac{1-2^{-t}}t,\quad
+ \frac32-\frac{1-3^{-t}}t .
+\end{equation}
+Each function is concave in \(t\) because \((1-p^{-t})/t=\int_0^{\log p}e^{-ts}\,ds\) is convex. Their continuous values at \(t=0\) are positive and their values at \(t=1\) are \(1/2,1/2,5/6\). They are thus at least \(t/2\), strictly so for \(t<1\). By the cosh series \(F(t)/t\le F(1)=1/2\), so they are strictly larger than \(F(t)\) for \(t<1\).
+
+For a single negative shift at \(2\), \(a=2,D=2^{r-1}\). The actual integral matrix has rank one modulo \(2\), so its odd support is a nonempty rectangle. A determinant matching with \(k\) odd entries requires odd support of area at least \(k^2\), and its other \(r-k\) even entries contribute at least \(4(r-k)\) to the squared norm. These contributions are disjoint, so
+\begin{equation}\label{eq:oddrectangle}
+ s\ge k^2+4(r-k)\ge4r-4.
+\end{equation}
+Hence \(b\ge-4\); the limiting gap is at least
+\[
+ -\tfrac12+(2^t-1)/t
+ = F(t)+(1-2^{-t})/t-\tfrac12\ge F(t),
+\]
+strictly for \(t<1\). In the mixed positive and negative case \(a=2,D=2^r\), giving \(s\ge4r\), \(b\ge0\) and limiting gap at least \(F(t)\) exactly. For no shifts, the uniform primitive case has \(b\ge1\) since the gap is positive, and limiting gap at least \(1/2\).
+
+We conclude that if \(t\to t_0\in(0,1)\), the only possible optimal subsequence has the mixed profile and \(b=0\), since every alternative exceeds the candidate upper in the limit. The exact data \(s=4r,D=2^r\) imply equality in the archimedean and minor bounds. The resulting square \(c=4\) scaled orthogonal block with Smith factors \(1,2,\ldots,2,4\) is precisely \(M_0\) by Theorem~\ref{thm:small}'s equality analysis. Thus every such sequence of minimizers eventually consists of \(M_0\).
+
+If \(t\to t_0>1\) in a compact interval, apply the preceding compactness at scale \(1\) to the \emph{same matrices}. Their positive deficits at \(1\) are at most those at the varying scales (monotonicity of each gap), so the shear upper bounds their gaps at \(1\) by \(1/(2r)\). The profile extraction and analysis at \(1\) give limiting cost at least \(1/2\). Each nonuniform contribution \(j_{p,k}(t)\) is strictly increasing for \(k\ne0\), since \((e^{-ct}-1+ct)/t\) is a strictly convex function divided by its positive argument, vanishing at zero before division, for \(c=k\log p\ne0\). Formula \eqref{eq:exceptionlimit} differs from their sum by a constant. Thus a nonuniform limiting profile would have strictly larger cost at \(t_0>1\), violating the shear upper. Only the uniform Smith case survives, with \(b=1\); hence eventually precisely \(M_s\) and its rectangular variants minimize along such a sequence.
+
+\subsection{Uniform four-profile reduction near scale one}
+When \(t\to1\), the upper and lower limits above are \(1/2\), and equality in the bounds fixes the integer \(b\). The surviving candidates are:
+\[
+\begin{array}{c|c|r|c}
+\text{profile}&a&b&D\\ \hline
+\text{uniform}&1&1&1\\
++ \text{ at }2&1&2&2\\
+++ \text{ at }2&1&3&4\\
+- \text{ at }2&2&-4&2^{r-1}\\
++- \text{ at }2&2&0&2^r .
+\end{array}
+\]
+The prime-3 case exceeds \(1/2\). For two positive shifts, \(s=r+3,D=4\) implies \(Q\le(1+3/r)^r/16<e^3/16<2\), hence a square block. A magnitude-two entry exhausts the squared norm budget with a single determinant matching, giving determinant magnitude at most two, and larger entries cannot occur. Otherwise there are \(r+3\) unit entries; normalize a matching to the identity. At most one simple directed nontrivial cycle is possible with the three extra edges, so the determinant has at most two nonzero unit terms. This contradicts determinant magnitude four. For one positive shift, \(s=r+2,D=2\) gives \(Q\le(1+2/r)^r/4<e^2/4<2\). A square block with two extra unit entries can have determinant magnitude two only if the extra entries form a negative-product two-cycle, so it is \(M_+\).
+
+For the negative shift case, \(s=4r-4,D=2^{r-1}\) gives \(Q\le4(1-1/r)^r<4/e<2\). Equality in \eqref{eq:oddrectangle} requires precisely two odd matching entries, and their odd support must be the entire \(2\times2\) rectangle of four units. The remaining nonzero entries are exactly matched even entries of magnitude two. The \(2\times2\) block has determinant of magnitude two, because the total determinant magnitude is \(2^{r-1}\). Hence it is \(H_2\) up to signed permutations and the type is \(M_-\). For the mixed case equality yields \(M_0\) as before, and the uniform case is \(M_s\). The inequalities involving \(e\) used here follow, for example, from \(2<e<11/4\).
+
+These sequential reductions show a \emph{uniform} local result. There exist \(\epsilon>0\) and \(R_0\) such that, for every \(r\ge R_0\) and \(|t-1|\le\epsilon\), all minimizing matrices have one of the four types \eqref{eq:fourlarge}. Otherwise a sequence of bad ranks \(r\ge n\) at \(|t-1|\le1/n\) gives the contradictory extraction just proved. Since all four are realizable, the exact envelope holds on this neighborhood.
+
+\subsection{Three transitions and their scales}
+The four exact log formulas \eqref{eq:fourlarge} have uniform expansions
+\[
+ w_i(t,r)=A_i(t)/r+B_i(t)/r^2+O(r^{-3})
+\]
+for \(t\) in a compact neighborhood of \(1\), and the same expansion after one \(t\) derivative. This follows from the series of \(\log(1+c(t)/r)\) for bounded smooth \(c(t)\), differentiating the uniformly convergent series. At \(1\), every \(A_i(1)=1/2\); with \(\ell=\log2\),
+\[
+ \begin{array}{c|cc}
+ i&A_i'(1)&B_i(1)\\\hline
+ 0&(3\ell-1)/2&-1/8\\
+ -&2\ell-1&-3/4\\
+ +&(1-\ell)/2&-9/8\\
+ s&0&-1/4
+ \end{array}
+\]
+Indeed \(A_0=F(t)\), \(A_-=-1/2+(2^t-1)/t\), \(A_+=1+(2^{-t}-1)/t\), and \(A_s=1/2\). Consecutive differences of slopes are \((1-\ell)/2,(5\ell-3)/2,(1-\ell)/2\), all strictly positive. Shrink the uniform neighborhood if necessary so the differences stay positive and bounded away from zero. Thus each adjacent difference of the exact gap functions is strictly increasing there for all sufficiently large \(r\).
+
+At \(t=1+z/r\), uniformly on bounded intervals of \(z\), the scaled difference \(r^2(w_i-w_{\rm next})\) equals
+\[
+ [A_i'(1)-A_{\rm next}'(1)]z+B_i(1)-B_{\rm next}(1)+O(1/r).
+\]
+The affine functions have respective zeros \(-5/[4(1-\ell)]\), \(-3/[4(5\ell-3)]\), and \(7/[4(1-\ell)]\). They are strictly ordered since \(\ell>9/14\). Taking fixed strict brackets of these zeros, the intermediate value theorem and the strictly increasing differences give unique crossings. Their scaled zeros differ from the affine ones by \(O(1/r)\), proving \eqref{eq:crosslarge}. Ordering of adjacent signs then gives consecutively the four distinct types in the neighborhood; nonadjacent types cannot tie at a crossing by transitivity.
+
+This also proves the eventual critical-point minimizer \(M_+\), since \(t=1\) lies strictly between \(\tau_{-,+}\) and \(\tau_{+,s}\). An exact check at \(t=1\) without expansions compares their squared exponential values: with \(u=1/r\), the four values in order \(0,-,+,s\) are \((1+u/2)^2,(1-u)(1+u)^2,(1+2u)(1-u/2)^2,1+u\); the third is strictly smallest for \(0<u<1/2\), by polynomial subtraction.
+
+\subsection{The vanishing-scale endpoint and global uniformity}
+It remains to exclude additional phases along scales \(t\to0\) as rank grows; fixed-scale asymptotics alone do not do this. For a hypothetical bad sequence of primitive minimizers \(r\to\infty,t\to0\), set \(x=t\log2\). The second derivative of \(f_r\) is \(b_r(1-b_r)\) with \(b_r=e^{-y}/(r-1+e^{-y})\) at argument \(y\). Uniformly for \(0\le y\le x\), \(rb_r\to1\) and \(1-b_r\to1\); integrating twice gives \(r f_r(x)/x^2\to1/2\). The \(M_0\) candidate bounds \(r\D\le F(t)\) and \(F(t)/t\to(\log2)^2\). Hence the cumulative inverse gives
+\[
+ \log R\le 2\log2+o(1),
+\]
+so the integer \(R\le4\) eventually. Only \(2,3\) can occur as primes, all with bounded valuations.
+
+We repeat the concentration argument without losing control when the scale shrinks. For \(l_i=(\log p)v_p(s_i)\in[0,K]\) uniformly, use \(y_i=t(l_i-\bar l)\). Then
+\[
+ tJ_p\ge\log(1+e^{-tK}t^2\Var(l)/2).
+\]
+Since \(J_p=O(t/r)\), exponentiating shows \(\Var(l)=O(1/r)\) uniformly (the numerator \(e^{tJ_p}-1=O(t^2/r)\)). Distinct \(l\) values remain separated by at least \(\log p>0\). The same pair-counting argument and finite extraction therefore fix \(a\) and all shifts \(n_{p,k}\) on a subsequence. Set
+\[
+ B_p(t)=\sum_k n_{p,k}(p^{-tk}-1),\quad
+ H_p=\sum_k n_{p,k}k\log p,\quad V_p=\sum_k n_{p,k}(k\log p)^2.
+\]
+For these fixed finite data \(B_p(t)=-tH_p+t^2 V_p/2+O(t^3)\), and \(B_p(t)=O(t)\). Using the exact local formula \(tJ_p=tH_p/r+\log(1+B_p(t)/r)\), we find
+\[
+ \frac{rJ_p}{t}=\frac{H_p}{t}+\frac{B_p(t)}{t^2}+O(1/r)
+                 =V_p/2+O(t)+O(1/r).
+\]
+The remainder \(O(t^2/r^2)\) of the logarithm ensures this expansion holds without any restriction on the relative rates of \(r,t\). Therefore
+\[
+ \frac12\sum_pV_p\le\limsup\frac{r\D}{t}\le(\log2)^2 .
+\]
+No shift at \(3\) can occur because \(\log3>\sqrt2\log2\); at most two shifts of magnitude one at \(2\) occur, and no other shift. As before the exact raw formula \eqref{eq:exceptionraw} bounds \(b=s-ra^2=O(1)\): its second term is \(-\sum_p H_p+O(t)+O(t/r)\), bounded, and \(r\D=O(t)\). Extract a fixed integer \(b\) and take the limit:
+\[
+ b/(2a^2)=\sum_pH_p .
+\]
+For one or two positive shifts primitivity forces \(a=1\); the required \(b=2\log2\) or \(4\log2\) is not integer. For one or two negative shifts \(a=2\); \(b=-8\log2\) or \(-16\log2\) is likewise not integer. These are strict rational interval decisions using \(11/16<\log2<111/160\); in particular \(-12<-16\log2<-11\). For no shifts, \(a=1,b=0\) yields zero gap, impossible. Hence precisely one positive and one negative shift remain, \(a=2,b=0\); the actual data \(s=4r,D=2^r\) give the exact \(M_0\) as before.
+
+This proves that every sequence with \(r\to\infty,t\to0\) eventually has type \(M_0\). Now choose the uniform \(\epsilon\)-neighborhood from the preceding analysis. If arbitrarily large ranks had another minimizing type in \(0<t\le1-\epsilon\), take a bad sequence and pass to a limit \(t_0\in[0,1-\epsilon]\). The vanishing-scale argument handles zero; the uniform compactness and strict profile exclusions for the fixed positive limit handle \(t_0>0\). Likewise on \(t\ge1+\epsilon\), Theorem~\ref{thm:large} covers \(t\ge t_*\). Any bad sequence in the remaining compact interval has a limit \(t_0>1\), which the uniform compactness at \(1\) and strict increase of nonuniform limiting costs exclude. Thus there is one sufficiently large rank cutoff working uniformly over all \(t>0\). The four exact functions, phase order and asymptotic crossings proved locally exhaust the entire positive axis, completing Theorem~\ref{thm:allrank}. The corollary follows from these phases and the leading coefficients of \eqref{eq:fourlarge}.
+
+
+\section{A different precision barrier for shared labels}\label{sec:labels}
+Let \(S\) be any finite placement with positive width \(W=W(S)>0\) in the convention of \cite{openai}. For integers \(a_i\ne0\) define the weighted shared-label tensor
+\[
+ T_a=\sum_{i=1}^r a_i\bigotimes_{x\in S} e_i .
+\]
+Trivial one-dimensional legs may be inserted. This is exactly the direct sum on the occupied sites of the scalar tensors \(a_i\). By the scalar normalization and direct-sum rule of \cite{openai},
+\[
+ H(T_a)=W\log r,\qquad P_{\lambda,p}(T_a)=W\log\sum_i p^{-(\lambda/W)v_p(|a_i|)}.
+\]
+For rational integers the scalar local values are independent of the realization above \(p\). Set \(t=\lambda/W\). Its normalized gap is therefore
+\begin{equation}\label{eq:label}
+ \D_{\rm diag}(a,t)=\tfrac12\log\left(\frac1r\sum_i a_i^2\right)
+ +\frac1t\sum_p\log\left(\frac1r\sum_i p^{-t v_p(|a_i|)}\right).
+\end{equation}
+This is a direct-sum computation, not a presumed Smith formula for arbitrary multisite tensors. Signs and common integer scalars do not affect the gap.
+
+\begin{theorem}[Sharp shared-label logarithmic order]\label{thm:diag}
+Fix \(r\ge2\). Let \(\delta_{{\rm diag},r}(t)\) be the infimum of positive values in \eqref{eq:label}. It is attained for each \(t>0\), and the equality set for zero gap consists of coefficients of equal absolute value. As \(t\downarrow0\),
+\[
+ \boxed{\quad r\,\delta_{{\rm diag},r}(t)
+   =\Theta\!\big(t\log(1/t)\log\log(1/t)\big)\quad}
+\]
+Here the constants and the sufficiently small positive cutoff for \(t\) are absolute, uniform over every integer \(r\ge2\) and all placements at fixed normalized \(t\). The result applies to diagonal two-site matrices as well. It does not assert a minimum over all tensors on more than two sites.
+\end{theorem}
+\begin{proof}
+Take absolute values and divide by their gcd. The primitive positive labels have gcd one; put \(M=\max_i a_i\). The rank-normalized archimedean term and the local centered log-Laplace terms satisfy
+\[
+ \D_{\rm diag}=G+\sum_p J_p,\qquad
+ G=\tfrac12\log\avg_i a_i^2-\avg_i\log a_i .
+\]
+Each term is nonnegative, and \(G=0\) exactly for equal values, hence all ones in the primitive normalization. At each prime let \(m_p=\max_i v_p(a_i)\); the minimum valuation is zero by gcd one. Sorting the vector at a prime is legitimate independently of other primes because the objective is symmetric in that vector. Define
+\[
+ S_0=\sum_p m_p\log p=\log\operatorname{lcm}(a_1,\ldots,a_r)\ge\log M,
+ \qquad W_2=\sum_p(m_p\log p)^2.
+\]
+Lemma~\ref{lem:floor} gives \(\D_{\rm diag}\ge C(t)S_0\), where \(C(t)=f_r(t\log2)/(t\log2)>0\), by exactly the cumulative argument of Theorem~\ref{thm:inverse}. This bounds \(M\) for competitors below any fixed positive candidate at fixed \(t>0\), so proves attainment.
+
+Assume \(r\D_{\rm diag}\le1\); larger values are irrelevant for a uniform lower bound as \(t\downarrow0\). By the real-spread bound, \(rJ_p\ge (2/t)\log\cosh(t m_p\log p/2)\); hence for sufficiently small \(t\) independently of \(r\), \(t m_p\log p\le1\) at every active prime. Using \(\log\cosh(y/2)\ge\log(1+y^2/8)\ge y^2/16\) for \(0\le y\le1\), we obtain \(r\D_{\rm diag}\ge tW_2/8\).
+
+For \(S_0\ge e\), split active primes at \(\sqrt{S_0}\). If primes at most this large carry at least \(S_0/2\) total weight \(m_p\log p\), there are at most \(\sqrt{S_0}\) of them. Cauchy--Schwarz gives \(W_2\ge S_0^{3/2}/4\ge S_0\log S_0/4\). Otherwise the larger primes carry at least half the weight and each has weight at least \(\frac12\log S_0\); the same lower bound follows. Thus
+\begin{equation}\label{eq:lower}
+ r\D_{\rm diag}\ge t S_0\log S_0/32\quad(S_0\ge e).
+\end{equation}
+Independently, let \(\bar a=\avg_i a_i\). Jensen for the logarithm gives
+\[
+ G\ge\tfrac12\log(1+\Var(a)/\bar a^2).
+\]
+If primitive labels are not all ones, choose two indices of distinct integer values. For each of the \(r\) indices \(k\), at least one of its squared differences from these two values is at least one. The two rows of the variance double sum thus contribute at least \(r\), so \(\Var(a)\ge1/(2r)\). Since \(\bar a\le M\) and \(\log(1+y)\ge y/2\) for \(0\le y\le1\), we have \(rG\ge1/(8M^2)\). Put \(L=\log(1/t)\). If \(M<t^{-1/4}\), this bound is at least \(t^{1/2}/8\), asymptotically larger than \(tL\log L\). Otherwise \(S_0\ge L/4\), and the bound \(r\D_{\rm diag}\ge tS_0\log S_0/32\) proves \(\Omega(tL\log L)\) for \(r\D_{\rm diag}\), uniformly over ranks and positive competitors.
+
+For the upper bound, choose the first \(k^2\) primes, \(k\ge2\). Logarithms of products over all \(k\)-element subsets are distinct by unique factorization, and lie in an interval of length at most \(k\log p_{k^2}=O(k\log k)\) by the coarse classical bound \(p_n=O(n\log n)\) \cite{hardy}. The number \(\binom{k^2}{k}\ge k^k\), as follows either by multiplying the binomial ratios \((k^2-j)/(k-j)\ge k\), or selecting one from each of \(k\) disjoint blocks of \(k\) elements. Ordered log products therefore include two with difference \(0<\eta=O(k\log k/k^k)\). Cancel their common prime factors to give positive, distinct, coprime squarefree \(A,B\), each with at most \(k\) prime factors, without changing \(\eta=|\log A-\log B|\).
+
+Use \(a=(A,B,\ldots,B)\). For the binary centered log-mgf \(b(a_0,u)=a_0u+\log(1-a_0+a_0e^{-u})\),
+\[
+ b''(a_0,u)=\frac{a_0(1-a_0)e^{-u}}{(1-a_0+a_0e^{-u})^2}
+ \le e^{3|u|}a_0(1-a_0).
+\]
+This is a rare-probability version of the elementary tilted-variance argument for Hoeffding's lemma \cite{hoeffding}. Because \(b(a_0,0)=b'(a_0,0)=0\), for \(|u|\le1\) and \(a_0=1/r\) or \(1-1/r\), we have \(r b(a_0,u)\le e^3u^2/2\). Apply this to \(2\log a_i\) to get \(rG\le e^3\eta^2\) when \(2\eta\le1\). Local valuations are binary at at most \(2k\) primes, all at most \(p_{k^2}\), so \(rJ_p\le(e^3/2)t(\log p)^2\) when \(t\log p\le1\). Choose \(k\) minimal with \(k\log k\ge2L\) (and \(k\ge2\)). Then \(k\log k=\Theta(L)\), \(\log k=\Theta(\log L)\), and \(k^k\ge t^{-2}\). Thus \(\eta=O(Lt^2)\); the argument cutoffs hold for sufficiently small \(t\) independently of rank. Hence
+\[
+ r\D_{\rm diag}(a,t)\le e^3\eta^2+O(tk\log^2 k)=O(tL\log L).
+\]
+All constants are absolute, even when \(r\) varies arbitrarily with \(t\).
+\end{proof}
+
+The upper construction uses growing prime pools and sparse squarefree subsets, not an assumption of arbitrarily close smooth numbers over a fixed prime set. In every fixed matrix rank \(r\ge2\), Theorem~\ref{thm:small} gives a positive minimum of order \(t\) at small scale, since \(\cosh y-1\) has a quadratic zero. The ratio between the diagonal and unrestricted matrix minima thus grows at order \(\log(1/t)\log\log(1/t)\). This is a separation of two precise classes under a common normalized comparison; it does not establish what happens for a general multipartite tensor.
+
+\section{A sharp precision barrier for a weighted W tensor}\label{sec:W}
+The rank-uniform result above concerns direct sums of shared labels. We next give an exact two-term asymptotic in a different, genuinely three-site tensor class. Place three distinct sites on a straight line with equal adjacent distances \(d>0\), so \(W=2d\). For integer \(q\ge1\), define
+\[
+ T_q=e_{000}+q(e_{110}+e_{011}).
+\]
+Over characteristic zero this belongs to the \(W\) class: flipping the middle basis and rescaling nonzero coefficients yields the usual one-excitation state. Every nontrivial cut has rank two, but its tensor rank is three. Indeed the two middle slices are \(E_{00}\) and \(\begin{pmatrix}0&q\\q&0\end{pmatrix}\); the determinant of a combination with coefficients \(a,b\) is \(-q^2b^2\), so the slice span contains only one projective rank-one matrix. Tensor rank two with full local ranks would require two independent rank-one generators.
+
+Duchet-Annez \cite[Theorem 2.1]{duchet} establishes the exact local formula for this tensor in the balanced collinear placement at a prime power. The same two integral restrictions work at every prime for a single global \(q\). Contract the middle leg by \((1,1)\), obtaining an outer-wire matrix \(\begin{pmatrix}1&q\\q&0\end{pmatrix}\) with Smith factors \(1,q^2\). Conversely put \(\diag(1,q)\) on each adjacent wire and at the common site send \(e_{00},e_{10},e_{01},e_{11}\) to \(e_0,e_1,e_1,0\), respectively. The lower and upper comparisons coincide at the given placement, so
+\[
+ H(T_q)=2d\log2,\qquad P_{\lambda,p}(T_q)=2d\log(1+p^{-\lambda v_p(q)/d}).
+\]
+These are the known values, not a newly proved comparison theorem. At normalized \(t=\lambda/(2d)\) subtract the same \(\tfrac12\log2\) rank contribution used for rank-two matrices, here the common \emph{cut} rank rather than ordinary tensor rank. The resulting deficit is exactly
+\begin{equation}\label{eq:Wgap}
+ \D_W(q,t)=\tfrac12\log(1+1/(2q^2))
+ +\frac1t\sum_p\log\cosh(t v_p(q)\log p),
+\end{equation}
+by the prime product formula and \(\|T_q\|_{\F}^2=1+2q^2\).
+
+\begin{theorem}[Sharp two-term \(W\)-family precision gap]\label{thm:W}
+The positive infimum \(\delta_W(t)=\inf_{q\in\Z_{\ge1}}\D_W(q,t)\) is attained for each \(t>0\). Writing \(L=\log(1/t)\), as \(t\downarrow0\),
+\[
+ \boxed{\delta_W(t)=\frac{tL}{4}\big(\log L-\log2-1\big)+o(tL).}
+\]
+In particular the leading coefficient of \(t\log(1/t)\log\log(1/t)\) is exactly \(1/4\). This is an optimization over one global integer \(q\) in a non-GHZ tensor family at three distinct sites, not the prime-indexed family of different tensors in the earlier moment criterion; the placement is still collinear.
+\end{theorem}
+\begin{proof}
+For \(m_p=v_p(q)\) write \(S=\log q=\sum_p m_p\log p\) and \(W_2=\sum_p(m_p\log p)^2\). At fixed \(t>0\) strict convexity of \(\log\cosh\) and its zero at the origin give
+\[
+ \frac1t\sum_p\log\cosh(t m_p\log p)
+ \ge \frac{\log\cosh(t\log2)}{t\log2}\,S.
+\]
+Thus every competitor below a fixed gap has bounded integer \(q\), proving attainment.
+
+We sharpen the prime-size estimate used in Section~\ref{sec:labels}. Uniformly over integers \(q\) with \(S\to\infty\),
+\begin{equation}\label{eq:primeenergy}
+ W_2\ge S\log S-S+o(S).
+\end{equation}
+Set \(\alpha=\log S\). The termwise inequality
+\[
+ W_2\ge\alpha S-\sum_p\max_{m\in\Z_{\ge0}}\{\alpha m\log p-(m\log p)^2\}
+\]
+is exact. Primes larger than \(S\) give zero maximum. For \(S^{1/3}<p\le S\), the maximum occurs at \(m=1\), since the incremental gain from \(m=1\) to \(2\) is \((\log p)(\alpha-3\log p)<0\), and further increments decrease. At \(p\le S^{1/3}\) each maximum is at most \(\alpha^2/4\); replacing all these by their \(m=1\) expressions changes the sum by at most \(O(S^{1/3}\log^2S)=o(S)\). Therefore the sum of maxima is
+\[
+ \sum_{p\le S}\log p(\log S-\log p)+o(S)
+ =\int_2^S\theta(y)\,\frac{dy}{y}+o(S)=S+o(S)
+\]
+by the classical prime number theorem \(\theta(y)=\sum_{p\le y}\log p\sim y\). This proves \eqref{eq:primeenergy}.
+
+The bound is asymptotically attained by primorials. For a prescribed \(S_0\to\infty\), take the smallest prime threshold \(p_j\) with \(\theta(p_j)\ge S_0\) and \(q=\prod_{p\le p_j}p\). Since \(\theta(p_j)\sim p_j\) and \(\theta(p_j^-)\sim p_j\), we have \(p_j\sim S_0\), \(S=S_0+O(\log S_0)\). Partial summation gives
+\[
+ W_2=\theta(p_j)\log p_j-\int_2^{p_j}\theta(y)\frac{dy}{y}
+     =S\log S-S+o(S).
+\]
+With \(S_0=L/2\), the first term in \eqref{eq:Wgap} is at most \(t/4\). Since \(\log\cosh y\le y^2/2\), the last display yields the claimed upper bound including the linear-in-\(L\) correction.
+
+For the lower take a minimizer (or any competitor below this upper). Then \(\D_W=O(tL\log L)\). Its first term is at least \(1/(8q^2)\), forcing \(S\ge L/2-O(\log L)\). At every prime \(\log\cosh(t m_p\log p)\le t\D_W=O(t^2L\log L)\to0\), so \(t m_p\log p\to0\) uniformly. The quadratic lower bound for small arguments gives \(W_2=O(L\log L)\), and \eqref{eq:primeenergy} then gives \(S=O(L)\). The uniform Taylor formula \(\log\cosh y=y^2/2+O(y^4)\) for \(|y|\le1\) bounds the total local remainder after division by \(t\) by \(O(t^3 W_2^2)=o(tL)\). Thus
+\[
+ \D_W\ge \tfrac t2(S\log S-S+o(S))-o(tL)
+       \ge \tfrac{tL}{4}(\log L-\log2-1)+o(tL).
+\]
+Here \(S\log S-S\) is increasing for \(S>1\), replacing \(S\) by its lower bound \(L/2-O(\log L)\) costs only \(O(\log^2 L)=o(L)\), and \(S=O(L)\) makes the \(o(S)\) uniform at the required scale. This completes the sharp expansion.
+\end{proof}
+
+\section{Cut-invisible local gaps on a noncollinear triangle}\label{sec:cutblind}
+The preceding theorem uses collinear geometry to evaluate a non-GHZ class exactly. We now give a different exact phenomenon on arbitrary triangles, including noncollinear placements: all integral cut Smith spectra and all absolute Schmidt spectra, even with equal total norms and geometric values, can fail to determine the local functionals.
+
+Let \(x_1,x_2,x_3\) be three distinct sites with distances \(d_e>0\) on the three edges \(e\) and width \(W=\frac12\sum_e d_e\). Let \(a=(a_i)_{i=1}^r\) be positive integral weights with gcd one, \(r\ge2\), and \(N=\sqrt{\sum_i a_i^2}\). Denote the weighted wire at an edge \(ab\) by \(A_{ab}=\sum_i a_i e_i\otimes e_i\) on its two sites, the weighted shared label \(G=\sum_i a_i e_i\otimes e_i\otimes e_i\) on all three sites, and \(v=\sum_i a_i e_i\) at \(x_1\). Compare
+\begin{equation}\label{eq:cutpair}
+ T_\triangle=A_{12}\otimes A_{23}\otimes A_{31},
+ \qquad T_{\rm lab}=G\otimes G\otimes v .
+\end{equation}
+All same-site factors are grouped. At site \(x_1\), pad \(T_\triangle\) from local dimension \(r^2\) to \(r^3\) by a coordinate inclusion, so the formats coincide if desired. The reverse coordinate projection preserves the values. The primitive one-site vector \(v\) is equivalent to scalar \(1\) under integral maps in both directions (one column, one B\'ezout row), and hence has \(H=P_{\lambda,p}=0\).
+
+\begin{theorem}[Same cut data, distinct local values]\label{thm:cutblind}
+The two tensors \eqref{eq:cutpair} have identical Frobenius norms \(N^3\), all nontrivial cut flattening ranks \(r^2\), identical nonzero integer Smith invariant factors at every cut, and identical nonzero real singular values (absolute as well as normalized) at every cut. Their geometric value is \(2W\log r\). Nevertheless, at every prime where the valuations of \(a_i\) are nonconstant, at every scale \(\lambda>0\), and for every supported local realization,
+\begin{align}
+ P_{\lambda,p}(T_{\rm lab})-P_{\lambda,p}(T_\triangle)
+ &=2W\log\sum_i e^{-\lambda v_p(a_i)\log p/W}\nonumber\\
+ &\qquad-\sum_e d_e\log\sum_i e^{-\lambda v_p(a_i)\log p/d_e}
+ >0.\label{eq:cutcontrast}
+\end{align}
+At other primes the difference is zero.
+\end{theorem}
+\begin{proof}
+A nontrivial cut singles out one site or its complement. For the triangle, two weighted diagonal wires cross that cut and the third is an internal vector on one side, with primitive entries (the \(a_i\) at diagonal positions, zeros elsewhere) and norm \(N\). For the label tensor, both weighted labels cross the cut and the factor \(v\) is internal on one side. In both cases the cut flattening is, after grouping, permuting and padding, the rank-\(r^2\) diagonal with entries \(a_i a_j\), tensor-multiplied by a primitive row or column of norm \(N\). An integral unimodular change takes the primitive vector to a unit followed by zeros; this preserves the nonzero Smith list of the diagonal. The cut singular values are the multiset \(N|a_i a_j|\); this follows by tensoring the row or column Gram matrices, or by the singular-value decomposition. The total Frobenius norm is \(N^3\) in both cases. The claimed geometric and local values follow from the existing scalar, direct-sum and product rules at the stated widths. For a prime with nonconstant valuations, \(f(z)=\log\sum_i e^{-zv_p(a_i)}\) is strictly decreasing, since the nonnegative valuations include a positive one. Each \(d_e\le W\), at least two strictly so for distinct sites, and \(\sum_e d_e=2W\). Hence \(d_e f(\lambda\log p/d_e)\le d_e f(\lambda\log p/W)\), with some strict inequality, proving \eqref{eq:cutcontrast}. Constant valuations are zero by primitivity.
+\end{proof}
+
+Both arrays share the cut rank \(r^2\), so normalize their adelic deficits by subtracting \(\log r=\frac12\log(r^2)\) from their common logarithmic norm. Their normalized deficit difference is exactly \(1/\lambda\) times the sum over primes of \eqref{eq:cutcontrast}. This difference is not a norm or rank normalization artifact. We do not assert a canonical rank contribution for arbitrary multipartite tensors, equality of their complete LU orbit, or their irreducibility as products of resources.
+
+\subsection{Sharp geometry of the contrast}
+For the binary weights \(a=(1,p^m)\), \(m\ge1\), put \(t=\lambda/W\), \(x=t m\log p\), \(c_e=d_e/W\). The normalized local contrast in \eqref{eq:cutcontrast} becomes
+\[
+ C(c,x)=2f(x)-\sum_e c_e f(x/c_e),\qquad f(x)=\log(1+e^{-x}),
+ \quad 0<c_e\le1,\ \sum_e c_e=2.
+\]
+It satisfies \(0<C(c,x)<x/2\): substituting \(f(x)=\log2-x/2+\log\cosh(x/2)\) gives \(x/2+2\log\cosh(x/2)-\sum_e c_e\log\cosh(x/(2c_e))\), strictly below \(x/2\) by the strict increase of \(\log\cosh\) on positive arguments. For each fixed shape, as \(x\to0\),
+\[
+ C(c,x)=x/2+\tfrac18(2-\sum_e c_e^{-1})x^2+O_c(x^4).
+\]
+Thus the normalized deficit difference \(C/t\) is bounded above by \(m\log p/2\), approached at \(t\downarrow0\). At a fixed noncollinear shape, all \(c_e<1\), and as \(x\to\infty\), \(C(c,x)\sim2e^{-x}\); for distinct collinear sites one edge is \(c_e=1\), giving \(C(c,x)\sim e^{-x}\).
+
+For each fixed \(W,x>0\), the unique maximizing shape is the equilateral triangle: the perspective \(g(c)=c f(x/c)\) has \(g''(c)=x^2 f''(x/c)/c^3>0\), and Jensen gives \(\sum_e g(c_e)\ge3g(2/3)\), with equality only at equal edges. The resulting maximum is \(2[f(x)-f(3x/2)]\). Its unique maximum over \(x>0\) occurs at \(x=2\log y_*\) where \(y_*>1\) solves \(2y_*^3-3y_*^2-1=0\), by differentiating and observing that this polynomial strictly increases for \(y>1\) and changes sign. This is the maximum of the local normalized contrast, not of \(C/t\). The infimum over distinct triangle shapes is zero, approached with one edge shrinking to zero and normalized others tending to one; it is not attained.
+
+\subsection{An operational arithmetic obstruction even at zero cut contrast in the field limit}
+Write \(\boxtimes\) for sitewise tensor powers. If exact integral local maps send \(T_\triangle^{\boxtimes n}\) to \(cT_{\rm lab}^{\boxtimes h}\), where \(c\ne0\) is an integer, the primary comparison's scalar law \(P_{\lambda,p}(c)=-\lambda v_p(c)\log p\), product additivity and integral monotonicity give
+\begin{equation}\label{eq:content}
+ n P_{\lambda,p}(T_\triangle)\ \ge\ h P_{\lambda,p}(T_{\rm lab})-\lambda v_p(c)\log p .
+\end{equation}
+The use of all \(\lambda>0\) is legitimate by the simultaneous theorem of \cite{openai}; the explicit values in \eqref{eq:cutcontrast} are independent of the local realization at each scale.
+
+For the binary weights \(a=(1,p^m)\) at a fixed noncollinear placement, \(P_{\lambda,p}(T_\triangle)/P_{\lambda,p}(T_{\rm lab})\to0\) as \(\lambda\to\infty\), since the latter has positive value \(2W f(x)\), while the numerator is \(W\sum_e c_e f(x/c_e)\) with all \(c_e<1\). Therefore \eqref{eq:content} rules out \emph{every} exact integral restriction with \(n,h\ge1\) and \(v_p(c)=0\). More generally for any positive asymptotic target rate, take \(h/n\ge\rho>0\), fix a sufficiently large (finite) \(x\) with \(\sum_e c_e f(x/c_e)<2\rho f(x)\), and obtain
+\begin{equation}\label{eq:linear-content}
+ \frac{v_p(c)}n\ge\frac{m}{x}\left[2\rho f(x)-\sum_e c_e f(x/c_e)\right]>0 .
+\end{equation}
+In particular sublinear scalar valuation cannot restore a positive rate. This is an exact content requirement under integral local maps, not an impossibility for approximations, arbitrary catalysts, or unrestricted denominators.
+
+A direct coefficient argument also excludes \(p\)-unit content at any placement, without the comparison theorem. Set \(q=p^m\). Modulo \(q\), each source wire has only its all-zero term, so any exact local maps must send the product of the three all-zero local vectors to \(c\) times the target all-zero product modulo \(q\). If \(c\) is a \(p\)-unit, the product of the three target base coordinates is a unit in \(\Z/q\Z\), hence each is a unit, and every other base-image coordinate is zero modulo \(q\) by evaluating that coordinate with the other two base coordinates. Project at each output site away from the target all-zero coordinate. In the source expansion every term of weight \(q\) excites only the endpoints of one edge; the third site's base image is divisible by \(q\) after projection, so this term vanishes modulo \(q^2\). The weight-one base term has three projected factors divisible by \(q\), and all higher terms already contain \(q^2\). In contrast, in the target a single weighted shared-label excitation has coefficient \(q\) with nonzero coordinate at every site, and all other factors, including the additional one-site vector, can be in their base coordinates. Its coefficient \(cq\) is not zero modulo \(q^2\), giving the contradiction. This proof applies to all tensor powers, all placements, and arbitrary integral rectangular local maps of the specified grouped formats.
+
+Over \(\mathbb C\), the weighted triangle is locally invertibly equivalent to the ordinary matrix-multiplication tensor \(\mathrm{MM}_r\): absorb each nonzero edge coefficient into an invertible diagonal map at its endpoint. The label tensor is field-restriction-equivalent to a unit tensor of size \(r^2\); the one-site vector is a trivial local factor. Strassen's classical theorem gives asymptotic subrank \(r^2\) for \(\mathrm{MM}_r\) \cite{strassen,wigderson}. Consequently the ordinary field asymptotic restriction rate from triangle copies to label copies is one (the opposite inequality follows from the multiplicative cut-rank bound). The integral unit-content rate is zero for these binary weights, and any positive rate requires linear valuation in the exact unnormalized scalar. The two cut-equivalent resources thus have a sharp qualitative separation between ordinary field asymptotics and integral content-constrained conversion. The classical field subrank property is an input; the new obstruction concerns integral content and the placed local comparison.
+
+
+
+\begin{theorem}[Exact rate--content frontier for a prime-power alphabet]\label{thm:content}
+In \eqref{eq:cutpair} let \(a_i=p^{e_i}\), where the \(e_i\) are fixed nonnegative integers with minimum zero. Fix a target rate \(0<R\le1\) and define
+\[
+ F(x)=\log\sum_{i=1}^r e^{-xe_i},\qquad
+ C_*(R)=\sup_{x>0}\frac{2R F(x)-2F(3x/2)}{x}.
+\]
+For any exact integral restrictions from \(n\) triangle copies to \(c_n\) times \(h_n\) label copies with \(h_n/n\to R\),
+\[
+ \liminf_{n\to\infty}\frac{v_p(c_n)}n\ \ge\ C_*(R).
+\]
+There are exact integral restrictions with \(h_n/n\to R\) achieving equality as a limit, with scalar a pure power of \(p\). No auxiliary tensor resource or input approximation is required. At full rate \(C_*(1)=r^{-1}\sum_i e_i\). For binary weights \(a=(1,p^m)\), \(m\ge1\), the frontier has the equivalent expression
+\begin{equation}\label{eq:binaryfrontier}
+ C_*(R)=m\max_{0\le y\le1/2}\big\{3\mathcal H^{-1}(R\mathcal H(y))-2Ry\big\},
+\end{equation}
+where \(\mathcal H(y)=-y\log y-(1-y)\log(1-y)\) and its inverse is taken on \([0,1/2]\). It is strictly positive for every \(R>0\).
+\end{theorem}
+\begin{proof}
+Local maps on the grouped formats do not depend on distances, so we may evaluate any purported restriction at an equilateral placement. Write \(x=\lambda\log p/W\). Then \(P_{\lambda,p}(T_\triangle)=2W F(3x/2)\), \(P_{\lambda,p}(T_{\rm lab})=2W F(x)\). The scalar and monotonicity bound \eqref{eq:content} immediately gives the lower bound after passage to rate \(R\) at each fixed \(x>0\). The limit of the displayed quotient as \(x\to\infty\) is zero since \(F\) is bounded and nonnegative, so \(C_*(R)\ge0\).
+
+We establish a dual form used in the construction. For a probability vector \(\alpha=(\alpha_i)\) on the alphabet, let \(\mathcal H(\alpha)=-\sum_i\alpha_i\log\alpha_i\) and \(\langle e,\alpha\rangle=\sum_i e_i\alpha_i\). Set
+\[
+ G(u)=\max_{\beta:\,3\langle e,\beta\rangle\le u}2\mathcal H(\beta),\quad u\ge0.
+\]
+The elementary entropy variational identity
+\(F(x)=\max_\alpha[\mathcal H(\alpha)-x\langle e,\alpha\rangle]\)
+follows by nonnegativity of relative entropy, with equality in the exponential tilt. It gives
+\begin{equation}\label{eq:conjugate}
+ G(u)=\inf_{x\ge0}\{xu+2F(3x/2)\}.
+\end{equation}
+For completeness, the inequality \(G\le\inf\) follows by substituting any feasible \(\beta\). Write \(\mu=r^{-1}\sum_i e_i\). For \(0<u<3\mu\), if the exponents are not constant, the mean energy of the exponential tilt \(e^{-3xe_i/2}\) decreases continuously and strictly from \(\mu\) to zero as \(x\to\infty\) (its derivative is minus \(3/2\) times its variance). Choose the tilt with mean \(u/3\); it attains equality. At \(u=0\), take the uniform vector on the zero-energy letters and the limit \(x\to\infty\). At \(u\ge3\mu\) the uniform vector is feasible and \(x=0\) attains equality. The constant exponent case (all zero) follows immediately. Therefore \eqref{eq:conjugate} holds on its whole domain.
+
+Using the variational identity on \(F(x)\) and then \eqref{eq:conjugate} shows
+\begin{equation}\label{eq:entropyfrontier}
+ C\ge C_*(R)
+ \quad\Longleftrightarrow\quad
+ 2R\mathcal H(\alpha)\le G(C+2R\langle e,\alpha\rangle)
+ \quad\text{for every }\alpha,\quad C\ge0.
+\end{equation}
+Indeed the left side says \(2R F(x)\le Cx+2F(3x/2)\) for all \(x>0\); it holds also at zero since \(R\le1\). Substitute the variational maximum, require the inequality for every \(\alpha\) and every \(x\), then take the infimum. For binary exponents \(0,m\), \(G(u)=2\mathcal H(\min(u/(3m),1/2))\). In \eqref{eq:entropyfrontier}, among binary distributions of the same entropy the one with smaller energy is the stronger constraint. Thus take its high-letter probability \(y\in[0,1/2]\) to obtain precisely \eqref{eq:binaryfrontier}. Positivity for \(R>0\) also follows directly from \(F(x)\sim e^{-mx}\) at infinity and \(F(3x/2)=o(F(x))\). At \(R=1\) convexity gives \(2[F(x)-F(3x/2)]/x\le\mu\), and differentiating at zero gives its limit \(\mu\).
+
+\medskip\noindent\textbf{An integral induced matching.}
+For every sufficiently large integer \(N\), take a set \(D\subseteq[1,\lfloor N/4\rfloor]\) with no nonconstant three-term arithmetic progression, of size \(N\exp(-O(\sqrt{\log N}))\) by Behrend's theorem \cite{behrend}. In the matrix-multiplication support with local coordinate pairs \((i,j),(j,k),(k,i)\), retain precisely the pairs from triples
+\[
+ (i,j,k)=(i,i+b,i+2b),\qquad 1\le i\le\lfloor N/2\rfloor,\ b\in D .
+\]
+Every local pair specifies its triple uniquely. Any triangle assembled from these retained pairs has \(j-i=b_1,\ k-j=b_2,\ k-i=2b_3\), with \(b_i\in D\); thus \(b_1+b_2=2b_3\) forces all equal. There are no unintended support terms. Coordinate restrictions give a unit shared label of size at least \(N^2\exp(-O(\sqrt{\log N}))\), by maps whose entries are zero or one. This uses the classical progression-free estimate, not a new subrank formula over fields.
+
+\medskip\noindent\textbf{Achievability at \(0<R<1\).}
+Fix \(\delta>0\), choose \(h=\lfloor Rn\rfloor\) and \(K_n=\lceil (C_*(R)+\delta)n\rceil\). Each of the three source edges supplies an \(n\)-letter word. Project at each site onto pairs of incident words of equal complete multinomial type \(\beta\). Globally the surviving three words have the same type, so the surviving tensor is the direct sum on the three sites of
+\[
+ p^{3n\langle e,\beta\rangle}\mathrm{MM}_{N_\beta},
+ \qquad N_\beta=\binom n{n\beta_1,\ldots,n\beta_r}.
+\]
+Local supports of distinct type blocks are disjoint. The desired \(h\) copies of the two shared labels have strings of length \(2h\) with types \(\alpha\), weight exponent \(j=2h\langle e,\alpha\rangle\), and multiplicity \(\binom{2h}{2h\alpha_1,\ldots,2h\alpha_r}\).
+
+For each target type \(\alpha\), choose a probability vector \(\beta^*\) attaining \(G(C_*(R)+2R\langle e,\alpha\rangle)\). By \eqref{eq:entropyfrontier}, \(\mathcal H(\beta^*)\ge R\mathcal H(\alpha)\). Mix it with the uniform distribution by a fixed positive fraction \(\eta\), chosen small enough that the added \(3\langle e,\beta\rangle\) costs at most \(\delta/4\) uniformly (all \(e_i\) are fixed and bounded). Concavity gives
+\[
+ \mathcal H((1-\eta)\beta^*+\eta\,{\bf1}/r)
+ \ge R\mathcal H(\alpha)+\eta(1-R)\log r .
+\]
+Round this mixture to an actual \(n\)-letter type \(\beta\) with componentwise errors \(O(1/n)\). Such rounding is possible by taking integer floors and distributing the remaining units. Every component of the mixture is at least \(\eta/r\), so the entropy perturbation is \(O(1/n)\) uniformly, and the energy perturbation is \(O(1/n)\) as well. Therefore for all sufficiently large \(n\),
+\[
+ 3n\langle e,\beta\rangle \le K_n+j,\qquad
+ 2n\mathcal H(\beta)-2h\mathcal H(\alpha)\ge \kappa n
+\]
+for some \(\kappa>0\) independent of types. The small difference \(Rn-h=O(1)\) is absorbed by the energy and entropy margins.
+
+The entropy margin gives \(\mathcal H(\beta)\ge\kappa/2\), hence the source block sizes grow exponentially uniformly in the assigned types: \(N_\beta\ge e^{\kappa n/2}/(n+1)^r\). The multinomial bounds \(e^{n\mathcal H(\beta)}/(n+1)^r\le N_\beta\le e^{n\mathcal H(\beta)}\) and the corresponding target upper bound show the induced matching of the source block has enough capacity for all target types assigned to it. Indeed the entropy margin \(\kappa n\) dominates the Behrend loss \(O(\sqrt n)\), the \(O(\log n)\) multinomial loss, and the logarithm of the at most \((2h+1)^r\) possible target types. Assign each target string a distinct extracted matching label in its source block, and relabel the local coordinates. Multiply its coefficient at one party by the integer power \(p^{K_n+j-3n\langle e,\beta\rangle}\), thereby obtaining exactly coefficient \(p^{K_n+j}\). Distinct type blocks have disjoint local source supports and are assigned disjoint target labels, so these maps combine into one integral map at each site without creating cross terms. Append the local factor \(v^{\boxtimes h}\) at \(x_1\) by an integral column map. The output is exactly \(p^{K_n} T_{\rm lab}^{\boxtimes h}\). Since \(\delta>0\) is arbitrary, choose a sequence of \(\delta\) tending sufficiently slowly to zero, with \(n\) beyond the corresponding uniform thresholds. This gives \(h/n\to R\) and \(K_n/n\to C_*(R)\).
+
+\medskip\noindent\textbf{Achievability at full rate.}
+Take \(h=n-\lceil n^{3/4}\rceil\) for large \(n\). For each target type \(\alpha\), round
+\[
+ \beta^*=\left(1-\frac{2h}{3n}\right){\bf1}/r
+                       +\frac{2h}{3n}\alpha
+\]
+to an \(n\)-letter type \(\beta\). Every component is at least \(1/(3r)\) before rounding. Its energy satisfies \(3n\langle e,\beta^*\rangle=(3n-2h)\mu+j\), and its entropy satisfies
+\[
+ 2n\mathcal H(\beta^*)-2h\mathcal H(\alpha)
+ \ge 2(n-h)\log r
+\]
+by concavity and \(\mathcal H(\alpha)\le\log r\). Rounding costs \(O(1)\) in the exponent and entropy bounds. Thus choose \(K_n=\lceil(3n-2h)\mu\rceil+K_0\) with a fixed integer \(K_0\) covering all rounding errors in energy. The entropy margin of order \(n^{3/4}\) again dominates all induced-matching and multinomial losses, including the polynomially many target types. Apply the exact same projections, relabelings, nonnegative integer powers and local append as above, yielding scalar \(p^{K_n}\). Now \(h/n\to1\) and \(K_n/n\to\mu=C_*(1)\). This establishes achievability at the endpoint as well.
+\end{proof}
+
+The frontier is a sharp arithmetic scalar valuation cost, not a statement about physical success probability, efficient synthesis, or approximate transformations. For binary weights the full-rate cost is \(m/2\), and the positive costs at every \(R>0\) complement the elementary no-unit-content impossibility at any finite number of copies. Zero asymptotic cost in the frontier means that scalar valuation per input copy tends to zero, not by itself that finite-copy scalar-one restrictions exist.
+
+\begin{corollary}[Exact unit-content threshold]\label{cor:unit}
+For a nonconstant prime-power alphabet of Theorem~\ref{thm:content}, let \(z\) denote the number of zero exponents. If \(z=1\), no exact integral restriction at positive copy numbers has \(v_p(c)=0\). If \(z\ge2\), define
+\[
+ U(e)=\min_{x>0}\frac{F(3x/2)}{F(x)}
+ \in\left(\frac{\log z}{\log r},1\right).
+\]
+At every fixed rate \(0<R<U(e)\), for all sufficiently large \(n\) there is an exact integral restriction to \(\lfloor Rn\rfloor\) label copies with scalar \(c=1\). Above \(U(e)\) the asymptotic valuation cost is strictly positive. The supremal unit-content rate is therefore \(U(e)\); it is attained as a limit of copy ratios from below, not asserted at the exact finite-copy boundary. Moreover \(C_*(R)=0\) precisely for \(R\le U(e)\). For \(z=1\) set \(U(e)=0\); for the all-zero exponent vector set \(U(e)=1\).
+\end{corollary}
+\begin{proof}
+For \(z=1\), if \(m\) is the smallest positive exponent, \(F(x)\sim k e^{-mx}\) with \(k\) its multiplicity, and the equilateral inequality \eqref{eq:content} at \(x\to\infty\) rules out every positive output copy number with \(v_p(c)=0\). For \(z\ge2\), the ratio tends to one at both endpoints and is strictly less than one in the interior. Since \(\log z<F(3x/2)<F(x)<\log r\) for \(x>0\), its attained minimum has the stated strict bounds. The formula for \(C_*(R)\) gives the zero-cost range directly.
+
+For strict unit achievability put \(h=\lfloor Rn\rfloor\), \(R_n=h/n\), and choose the maximizing feasible \(\beta^*\) of \(G(2R_n\langle e,\alpha\rangle)\) for each target type \(\alpha\). For every \(x\ge0\),
+\[
+ 2F(3x/2)-2R_n F(x)\ge 2(U(e)-R)\log z>0.
+\]
+Combining the Gibbs variational and conjugate identities gives
+\[
+ 2\mathcal H(\beta^*)\ge
+ 2R_n\mathcal H(\alpha)+2(U(e)-R)\log z .
+\]
+Round by flooring every coordinate count and adding the remaining counts to a fixed zero-exponent letter. This gives an actual \(n\)-type \(\beta\) with coordinate error at most \(r/n\), cost \(3n\langle e,\beta\rangle\le2h\langle e,\alpha\rangle\), and entropy loss \(o(1)\) uniformly by continuity on the compact simplex. Thus there is a uniform strictly positive entropy margin, including a uniform positive lower bound on \(\mathcal H(\beta)\). The matching construction in Theorem~\ref{thm:content} now works with \(K_n=0\), without any rounding-induced valuation surcharge. A diagonal choice of rates increasing to \(U(e)\) proves the boundary statement. For all-zero exponents, the integral induced matching itself gives rate one in the limit.
+\end{proof}
+
+\begin{theorem}[Simultaneous arithmetic frontier for arbitrary primitive weights]\label{thm:multifrontier}
+Let the weights in \eqref{eq:cutpair} be arbitrary positive integers of gcd one, and let \(\mathcal P\) be their finite set of prime divisors. Write \(e_{p,i}=v_p(a_i)\), \(F_p(x)=\log\sum_i e^{-xe_{p,i}}\) and
+\[
+ C_{p,*}(R)=\sup_{x>0}\frac{2R F_p(x)-2F_p(3x/2)}x
+ \qquad(0<R\le1).
+\]
+For any exact integral restrictions of rate \(R\), each prime valuation per input copy has limit inferior at least \(C_{p,*}(R)\). There exists a \emph{single} sequence of exact integral restrictions of rate \(R\) attaining all these bounds simultaneously as limits, with scalar supported on \(\mathcal P\). In particular at full rate the simultaneous optimum is \(v_p(c_n)/n\to r^{-1}\sum_i e_{p,i}\) for every prime.
+
+The supremal rate of exact integral restrictions with scalar one is
+\[
+ U(a)=\min_{p\in\mathcal P} U(e_p)
+\]
+(with value one if \(\mathcal P\) is empty). For \(U(a)>0\), every strict rate \(0<R<U(a)\) is attained at all sufficiently large input lengths (output \(\lfloor Rn\rfloor\)); the boundary is attained asymptotically. If \(U(a)=0\), there is no positive finite-copy exact scalar-one restriction.
+\end{theorem}
+\begin{proof}
+Apply the equilateral local inequality separately at each prime to obtain the lower bounds, exactly as in Theorem~\ref{thm:content}. The construction requires a simultaneous integral map, not independent choices of maps at different primes.
+
+First fix \(p\in\mathcal P\). The type matching in Theorem~\ref{thm:content} can be performed on the actual integer weights \(a_i\), using the exponent vector \(e_p\) to choose the types. In the resulting source block the coefficient is
+\(\prod_{q\in\mathcal P}q^{3n\langle e_q,\beta\rangle}\),
+and the target coefficient is
+\(\prod_{q\in\mathcal P}q^{2h\langle e_q,\alpha\rangle}\).
+At prime \(p\) use the scalar exponent \(K_{p,n}\) from that theorem. At other primes \(q\ne p\), take the scalar exponent \(3n\max_i e_{q,i}\), which covers every possible source exponent. Thus all assigned target coefficients divided by their source coefficients, after multiplying by this scalar, are positive integers. This gives a genuine integral map on the original tensors, with output \(c_{p,n}T_{\rm lab}^{\boxtimes h}\), where \(v_p(c_{p,n})/n\to C_{p,*}(R)\); all other prime costs are allowed to be excessive. Choose identical copy numbers for the finite set of branches: \(h=\lfloor Rn\rfloor\) when \(R<1\) (and let the positive tolerances tend sufficiently slowly to zero uniformly over primes), or \(h=n-\lceil n^{3/4}\rceil\) at \(R=1\).
+
+We next combine the maps. Put \(s=|\mathcal P|\); take a fixed number \(k\) of extra triangle copies with \(r^k\ge s\). Project these copies locally to pairs of identical incident edge words. The three surviving edge words must be equal to the same word \(w\) at every site; the projected tensor is the weighted shared tag
+\[
+ \sum_{w\in[r]^k} d_w\,e_w\otimes e_w\otimes e_w,
+ \qquad d_w=\left(\prod_{j=1}^k a_{w_j}\right)^3 .
+\]
+Choose distinct tag words \(w_p\) for the branches. On input of tag \(w_p\), each party applies its corresponding local integral map to the remaining \(n\) copies, and otherwise maps to zero. The output tag is discarded by these same maps. Since the input tag is globally shared, no term combines different branch choices. Hence the output is a sum of scalar multiples \(d_{w_p}c_{p,n}T_{\rm lab}^{\boxtimes h}\).
+
+Choose integers \(b_p\) by B\'ezout so that \(\sum_p b_p d_{w_p}c_{p,n}=g_n\), the positive gcd of the displayed branch scalars. Multiply the first party's conditional map on each tag by \(b_p\). This produces exactly \(g_n T_{\rm lab}^{\boxtimes h}\) by integral maps, even when the B\'ezout coefficients have negative sign. For each prime \(p\),
+\[
+ v_p(g_n)\le v_p(d_{w_p})+v_p(c_{p,n}).
+\]
+The tags are fixed, so their costs are bounded independently of \(n\). The copy ratio measured against \(n+k\) still tends to \(R\), and the local lower bounds force every coordinate of the valuation vector to converge to its optimum. All branch scalars and tags are supported on \(\mathcal P\), so the gcd introduces no extraneous primes. This proves the simultaneous frontier. In the empty-prime case all coefficients are one, and the ordinary integral matching suffices.
+
+For the exact scalar-one assertion, if any active prime has just one zero exponent, the equilateral finite-copy argument of Corollary~\ref{cor:unit} applies even with all the other weights present. Otherwise every active prime has at least two zero-exponent letters. Increase the fixed \(k\) so that \(2^k\ge s\). For each \(p\), at least \(2^k\) words have only zero-exponent letters at \(p\); choose distinct such words greedily. Now \(d_{w_p}\) is a \(p\)-unit. At a strict rate below \(U(a)\), choose \(R'\) strictly between the desired rate and \(U(a)\), and use the exact zero-exponent construction of Corollary~\ref{cor:unit} at prime \(p\), overpaying the other primes as above. This gives \(v_p(c_{p,n})=0\) on the actual alphabet. The gcd is then one, since every active prime is avoided by its own branch and no other prime occurs. For total input length \(N=n+k\), run the same strict-margin argument directly with \(h=\lfloor RN\rfloor\), whose ratio to \(n\) is eventually below \(R'\). This gives the exact requested output length without discarding tensors or introducing content. A sequence of increasing strict rates establishes the boundary as a limiting ratio. For all-one weights the ordinary integral matching establishes the same conclusion.
+\end{proof}
+
+The use of shared tags and signed B\'ezout recombination separates the choices of source type: the different primes need not use the same high-entropy feasible source type. At full rate there is also a common-type construction without signed cancellation: the single mixture \(\beta^*=(1-2h/(3n)){\bf1}/r+(2h/(3n))\alpha\) of Theorem~\ref{thm:content} satisfies the energy identity for every vector \(e_p\) simultaneously; rounded types have bounded errors for the finite set of primes. Taking scalar exponents \(\lceil(3n-2h)\mu_p\rceil+K_0\) with a common fixed rounding allowance and \(\mu_p=r^{-1}\sum_i e_{p,i}\) gives the same full-rate frontier by nonnegative coordinate projections and scalings.
+
+In contrast, consider \(a=(1,p,q)\) with distinct primes. Each prime has two zero-valuation letters, so Theorem~\ref{thm:multifrontier} attains scalar one at strict positive rates. The naive common-type monomial block construction with no scalar surcharge fails: a target type \(\alpha=(1-2y,y,y)\) at fixed rate \(R>0\) would require each assigned source type to have \(\beta_2,\beta_3\le2Ry/3+o(1)\), with target types converging to \(\alpha\) as the block length grows. For sufficiently small fixed \(y>0\), its limiting entropy is at most \((4R/3)y\log(1/y)+O_R(y)\), whereas \(R\mathcal H(\alpha)=2Ry\log(1/y)+O_R(y)\). Even summing over polynomially many such source types cannot cover the exponential target multiplicity. This is an obstruction to that common-type induced-matching architecture, not to all nonnegative integral maps.
+
+The result concerns exact integral local restrictions and scalar valuations, not probabilities, bounded-norm maps, efficient gate synthesis, or a general multiprime comparison theorem for arbitrary multipartite tensors.
+
+\subsection{An integral local--global gluing principle}
+The shared-tag construction underlying Theorem~\ref{thm:multifrontier} has a general form independent of the placed comparison and of matrix multiplication. Let \(X,Y\) be nonzero integral tensors on the same finite nonempty set of parties; their local dimensions may differ. Write \(X\succeq_{\mathbb Z}Y\) for exact restriction by arbitrary integer local linear maps, and use \(\succeq_{\mathbb Z_{(p)}}\) for maps with rational entries having denominators prime to \(p\). All tensor products in this subsection group factors at the same party.
+
+\begin{proposition}[Finite tagged B\'ezout gluing]\label{prop:tagglue}
+Suppose that for a finite nonempty index set \(J\), an integer \(k\ge0\), positive integers \(d_j,c_j\), and copy numbers \(n,h\), one has
+\[
+ X^{\boxtimes k}\succeq_{\mathbb Z}\sum_{j\in J}d_j\,e_j^{\otimes s},
+ \qquad X^{\boxtimes n}\succeq_{\mathbb Z} c_jY^{\boxtimes h}
+ \quad(j\in J),
+\]
+where \(s\) is the number of parties. Then
+\[
+ X^{\boxtimes(n+k)}\succeq_{\mathbb Z}
+       \gcd_{j\in J}(d_jc_j)\,Y^{\boxtimes h}.
+\]
+The assertion is exact, without limits or division in the local maps.
+\end{proposition}
+\begin{proof}
+At party \(i\) the local input after extracting the tag is a vector in a direct sum of copies of the input module of its \(n\) source copies, one copy for each tag. Define the local integer map on its \(j\)-summand to be the \(i\)-th map of the restriction with scalar \(c_j\). On one fixed party's \(j\)-summand multiply this map by an additional integer \(b_j\). By multilinearity the only surviving tag combinations are the common tags already in the source: the output is \((\sum_j b_j d_j c_j)Y^{\boxtimes h}\). Finite B\'ezout gives integers \(b_j\) whose weighted sum is the positive gcd. The actual arbitrary-party finite coefficient identities for this argument are machine-checked in the supplement.
+\end{proof}
+
+\begin{theorem}[Fixed-block and regularized local--global restriction]\label{thm:localglobal}
+Suppose \(X^{\boxtimes k_0}\succeq_{\mathbb Z}d_0(e_1^{\otimes s}+e_2^{\otimes s})\) for fixed \(k_0\ge1,d_0\ge1\). Consider a synchronized finite restriction block,
+\[
+ X^{\boxtimes n}\succeq_{\mathbb Z}c_0Y^{\boxtimes h},
+ \qquad
+ X^{\boxtimes n}\succeq_{\mathbb Z_{(p)}}p^{K_p}Y^{\boxtimes h}
+ \quad (p\mid c_0),
+\]
+where \(c_0\ge1\) and all \(K_p\) are nonnegative integers. Let \(\omega(c_0)\) be the number of distinct prime divisors, and let \(b=\lceil\log_2(1+\omega(c_0))\rceil\). There exists an exact integral restriction
+\[
+ X^{\boxtimes(n+b k_0)}\succeq_{\mathbb Z} cY^{\boxtimes h}
+\]
+with positive integer scalar satisfying
+\begin{equation}\label{eq:glueval}
+ v_p(c)\le b v_p(d_0)+
+ \begin{cases}
+ \min\{K_p,v_p(c_0)\},&p\mid c_0,\\
+ 0,&p\nmid c_0 .
+ \end{cases}
+\end{equation}
+In particular it has prime support contained in that of \(d_0c_0\), and scalar one can be achieved if \(d_0=1\) and every \(K_p=0\).
+
+Moreover, for any sequence of such synchronized blocks with \(n\to\infty\), rate \(h/n\to R\), and specified normalized local costs \(K_p/n\), the bound \eqref{eq:glueval} applies directly with sublinear tag overhead provided \(\log_2(1+\omega(c_0))=o(n)\). Without this support-growth hypothesis the same normalized coordinatewise upper bounds are achievable along a regularized sequence of block repetitions: each synchronized block may first be repeated \(L\) times before attaching its fixed tags, with \(L\) chosen as large as needed. If all \(K_p=0\), the regularized rate is achievable with \(v_p(c)/N\to0\) for each fixed prime, where \(N=Ln+b k_0\) is the total input length of the repeated block (scalar one if \(d_0=1\)). This is a statement about the existence of synchronized local restrictions, not about the completeness of any chosen system of numerical local monotones.
+\end{theorem}
+\begin{proof}
+For \(p\mid c_0\), clear denominators of each local matrix of the corresponding \(\mathbb Z_{(p)}\)-restriction by multiplying it by a positive integer prime to \(p\). The resulting integer matrices implement a restriction with scalar \(c_p=p^{K_p}u_p\), where \(u_p\) is a positive integer prime to \(p\). The coefficient of the target is multiplied by the product of the local clearing denominators, so no unwanted valuation at \(p\) is introduced. There is no bound required on the valuations of \(u_p\) at other primes.
+
+Take \(b\) copies of the fixed two-label tag. Their tensor product is the diagonal tag of size \(2^b\), each coefficient being \(d_0^b\). Retain \(1+\omega(c_0)\) labels, one for the baseline scalar and one for each local prime branch. If \(c_0=1\) use the baseline restriction directly. Proposition~\ref{prop:tagglue} gives the output scalar
+\[
+ c=d_0^b\gcd\bigl(c_0,\,(c_p)_{p\mid c_0}\bigr).
+\]
+The gcd divides each of its arguments, which proves \eqref{eq:glueval}. No prime absent from the baseline and fixed tag can occur. If all the local prime costs vanish, every prime dividing the baseline is missing from its own branch, so the gcd of the branch scalars is one. In particular \(c\mid d_0^b\), with no prime outside the support of \(d_0\), and \(c=1\) if \(d_0=1\).
+
+For the regularized assertion, fix any one block and repeat \emph{every} branch \(L\) times by tensor powers of its local maps. The scalar list becomes \(c_0^L,c_p^L\); the baseline prime support is unchanged, and the tag still uses exactly \(b\) copies, independently of \(L\). The resulting scalar is \(d_0^b\gcd(c_0^L,(c_p^L)_p)\), so its normalized valuation is bounded by the branch minimum multiplied by \(L\), plus the fixed tag valuation \(b v_p(d_0)\), all divided by \(Ln+b k_0\). The ratio \(Lh/(Ln+b k_0)\) tends to \(h/n\). For a sequence of finite blocks choose \(L\) sufficiently large at each stage that \(b/(Ln)\to0\), retaining the same limiting copy ratio and the normalized upper bounds with vanishing additive tag error for each fixed prime. In the zero-local-cost case \(c\mid d_0^b\) also for the repeated blocks, so \(0\le\log c/N\le b\log d_0/N\to0\), with \(N=Ln+b k_0\). This is stronger than vanishing valuation at each fixed prime, since it controls the total logarithmic scalar content. This construction permits a subsequence of input lengths, not necessarily every integer length or an exact floor-sized output at a prescribed boundary rate. The direct single-block assertion follows without repetition when \(b=o(n)\).
+\end{proof}
+
+The fixed tag hypothesis holds with some positive \(d_0\) whenever a tensor power of \(X\) has rational subrank at least two: clear the denominators of a rational two-label restriction once. Thus it applies when the rational asymptotic subrank is greater than one, in the usual field-restriction sense. For at least two parties, the known subrank gap theorem of Christandl--Gesmundo--Zuiddam \cite{subrankgap}, Theorem 6.1 of the arXiv version, makes this equivalent to having rank at least two across every nontrivial bipartition. Scalar-one tags are a strictly stronger premise. The theorem does not force local restrictions from inequalities between spectral points, and the prescribed local maps must have the same input and output copy numbers within each block. The relevant direct-sum and tensor-product operations are standard in the asymptotic spectrum \cite{strassen,wigderson}; the subrank criterion is a prior result. Here their combination with prime-local denominator clearing and finite B\'ezout is used to achieve exact integer scalar costs. No bounded-coefficient, nonnegative-map, or probabilistic implementation theorem is asserted.
+
+\section{Relation to prior work and verification}\label{sec:proofmap}
+The underlying arithmetic tensor geometry comparison, its simultaneous local law, and the two-site and shared-label formulas come from \cite{openai}. In particular the direct-sum law is not newly proved here. The norm comparison rests on classical Smith normal form, determinantal divisors and Cauchy--Binet; the archimedean and convexity arguments use standard AM--GM and Jensen inequalities. The original preprint also discusses related height inequalities in Arakelov geometry. Our inverse uses finite-scale rank normalization, integrality, and the shape of the complete valuation vector, not a replacement height theorem. The small-scale classification depends on the integral orthogonal extremizers, rather than just a local scalar inequality.
+
+Duchet-Annez \cite{duchet} studies a placed weighted \(W\) tensor. His Theorem 2.1 gives wire restriction lower bounds and a two-wire upper bound, exact on a balanced collinear placement. His uniform small-scale expected-loss estimate (Theorem 3.1) yields a moment compactness criterion for families indexed by primes. Those results are directly relevant to the roles of width and local scale, but concern a different tensor type, a different loss, and potentially a different tensor at each prime. We study the positive normalized deficit for a \emph{single} integral tensor across all primes, with an optimization over its global integer coefficients. Neither a distillation statement for \(W\) tensors nor an unrestricted multisite classification is claimed.
+
+The classical field asymptotic subrank and direct-sum calculus \cite{strassen,wigderson,subrankgap} supply the field conversion rate and the condition for a rational tag. They do not give the exact prime-valuation frontier or the synchronized local--global integral construction established here; we make no claim of priority for rational tag existence or completeness of numerical local prices.
+ 
+The finite-envelope existence result is not a practical universal enumeration algorithm. The analytic full large-rank phase law holds for all sufficiently large ranks, but its cutoff is not explicit; at rank five the separate finite certificate is exact. Other individual intermediate ranks need not obey either particular four-type diagram. The rank-uniform shared-label theorem determines the sharp order, not its leading constant; the balanced W family admits a sharper two-term expansion. The noncollinear triangle contrast and unit-content obstruction concern a separate explicit pair of product-resource tensors, without claiming that all multipartite entanglement is recognized by this comparison or that the tensors have identical complete LU invariants. These distinctions are important: the comparison axioms allow exact formula evaluation for the special classes treated here, but do not immediately imply an analogous formula for arbitrary tensors.
+
+\paragraph{Formal verification scope.}
+The accompanying source-only Lean supplement has 33 modules with full fresh source compilation (warnings treated as errors) and kernel replay by \texttt{leanchecker}. The principal checked declarations, grouped by their role in the proof, are:
+\begin{itemize}\small\raggedright
+\item \texttt{defect\_\allowbreak superadd}, \texttt{defect\_\allowbreak add\_\allowbreak const}, \texttt{binary\_\allowbreak floor}, \texttt{integer\_\allowbreak spread\_\allowbreak floor}, \texttt{finite\_\allowbreak cumulative\_\allowbreak spread}: finite Jensen superadditivity for ordered vectors, translation invariance, binary minimization, actual sorted natural valuation-vector and cumulative floors.
+\item \texttt{smith\_\allowbreak chain\_\allowbreak inverse}: actual natural divisibility chain with prime factorization and log-ratio, not a proof of existence of Smith normal form for matrices.
+\item \texttt{symmetric\_\allowbreak smith\_\allowbreak eq}, \texttt{odd\_\allowbreak orthogonal\_\allowbreak smith\_\allowbreak floor}, \texttt{even\_\allowbreak orthogonal\_\allowbreak smith\_\allowbreak floor}: the symmetric finite valuation reduction and its lower bounds, conditional on the stated palindromic valuation data.
+\item \texttt{exists\_\allowbreak nonzero\_\allowbreak matching}, \texttt{frob\_\allowbreak eq\_\allowbreak matching\_\allowbreak rigidity}: a nonzero determinant minor supplies a matching, and the exact rectangular integer Frobenius bound with equality gives the signed matching pattern.
+\item \texttt{continuous\_\allowbreak spread\_\allowbreak floor}, \texttt{log\_\allowbreak csh\_\allowbreak half\_\allowbreak quadratic}, \texttt{total\_\allowbreak squared\_\allowbreak spread}, \texttt{weighted\_\allowbreak arch\_\allowbreak floor}, \texttt{finite\_\allowbreak weight\_\allowbreak split}: actual real valuation-vector continuous floor, quadratic lower bound and aggregate finite sum, integer-label archimedean floor, and the weighted Cauchy--Schwarz split conditional on the finite cardinal and weight thresholds.
+\item \texttt{subset\_\allowbreak prime\_\allowbreak log\_\allowbreak collision}, \texttt{kpow\_\allowbreak le\_\allowbreak choose\_\allowbreak square}, \texttt{sparse\_\allowbreak prime\_\allowbreak integer\_\allowbreak collision}, \texttt{binary\_\allowbreak hoeffding}: exact finite subset logarithmic pigeonhole, subset count, coprime squarefree integer collision with bounded support and log gap, and the exact centered binary log-mgf quadratic upper bound.
+\item \texttt{d01\_\allowbreak unique\_\allowbreak crossing}, \texttt{d12\_\allowbreak unique\_\allowbreak crossing}, \texttt{d23\_\allowbreak unique\_\allowbreak crossing}: actual displayed rank-five gap functions, their centered log-mgf second derivatives and variance ordering, strict monotonicity of each adjacent difference, and uniqueness of each positive crossing (if it exists).
+\item \texttt{critical\_\allowbreak H2\_\allowbreak beats\_\allowbreak all}, \texttt{odd\_\allowbreak rectangle\_\allowbreak floor}, \texttt{positive\_\allowbreak lt\_\allowbreak negative}, \texttt{negative\_\allowbreak lt\_\allowbreak twice\_\allowbreak positive}, \texttt{double\_\allowbreak positive\_\allowbreak gt\_\allowbreak triple}, \texttt{log2\_\allowbreak integer\_\allowbreak obstruction}: exact critical-scale polynomial comparisons, abstract rectangular energy bound, several scalar rare-shift inequalities in Section~\ref{sec:allrank}, and the four integer norm-increment exclusions needed at the vanishing-scale endpoint.
+\item \texttt{weighted\_\allowbreak arch\_\allowbreak rank\_\allowbreak uniform}, \texttt{binary\_\allowbreak rare\_\allowbreak quadratic}: actual integer-label rank-uniform archimedean floor \(1/(8rM^2)\) and a binary log-mgf upper bound proportional to the rare Bernoulli weight, for nonnegative arguments at most one.
+\item \texttt{no\_\allowbreak mixed\_\allowbreak triangle}, \texttt{edge12\_\allowbreak seed\_\allowbreak injective} and analogous projected-pair lemmas: exact intersection of the three AP-free projected supports and injectivity of every retained local pair.
+\item \texttt{type\_\allowbreak filters\_\allowbreak common}, \texttt{raise\_\allowbreak integral\_\allowbreak weight}, \texttt{full\_\allowbreak rate\_\allowbreak entropy\_\allowbreak margin}, \texttt{simultaneous\_\allowbreak full\_\allowbreak rate\_\allowbreak energy}, \texttt{gibbs\_\allowbreak variational\_\allowbreak upper}, \texttt{gibbs\_\allowbreak variational\_\allowbreak eq}, \texttt{type\_\allowbreak rounding}: actual cyclic type support criterion, integer exponent identity, finite Shannon entropy margin, arbitrary price-vector energy identity, finite Gibbs variational formula, and rounded integer type existence with coordinate error at most the alphabet size.
+\item \texttt{finite\_\allowbreak nat\_\allowbreak bezout}, \texttt{tag\_\allowbreak diagonal\_\allowbreak contraction}, \texttt{tagged\_\allowbreak common\_\allowbreak target}, \texttt{tag\_\allowbreak gcd\_\allowbreak eq\_\allowbreak one}, \texttt{zero\_\allowbreak cost\_\allowbreak rounding}: actual finite integer B\'ezout coefficients, exact diagonal tag contraction and array sum, gcd-one criterion and integer count rounding with nonincreasing energy at a specified zero-price letter.
+\item \texttt{actual\_\allowbreak allparty\_\allowbreak tag\_\allowbreak gluing}, \texttt{gcd\_\allowbreak tag\_\allowbreak valuation\_\allowbreak bound}, \texttt{gcd\_\allowbreak no\_\allowbreak extra\_\allowbreak prime}, \texttt{p\_\allowbreak local\_\allowbreak clear\_\allowbreak cost}: actual local coefficient contractions and B\'ezout assembly for dependent finite dimensions at any finite nonempty set of parties, plus prime-valuation tag overhead, no-extraneous-prime and clearing-cost identities.
+\end{itemize}
+These statements are checked in the namespace \texttt{AdelicStability}. The complete declarations and axiom receipts are in the archive. The toolchain and library revisions are:
+\begin{quote}\small
+Lean 4.28.0: \texttt{7e01a1bf5c70fc6167d49c345d3bf80596e9a79b}\\
+Mathlib: \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}
+\end{quote}
+The checked declarations use only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The use of the comparison theorem, actual Smith-normal-form matrix-to-vector identification, the complete orthogonal and sparse matrix classification, calculus proof of the uniform threshold, finite envelope, crossing existence and ordering, rank-five exact rational certificate, the full variable-rank profile compactness and matrix classification argument, the weighted W and triangle local formulas, cut spectral equality, operational restriction/content, extraction of actual source tags and tensor-power/localization interfaces (including external classical Behrend and Strassen theorems), and final asymptotic assembly (including prime counting) are written mathematics or external inputs, not an end-to-end formalization of every displayed theorem.
+
+\paragraph{Reproducibility.}
+The source archive contains this manuscript, exact Python certificate source and logs, Lean files, replay commands, and SHA-256 manifest. No floating-point calculation is required for the rank-five theorem. A standard Python interpreter supporting \texttt{fractions.Fraction} suffices to replay both interval certificates. The Lean replay uses the pinned compiler and Mathlib with the listed dependencies, without relying on precompiled author-specific proof objects.
+
+\paragraph{Author contributions and AI assistance.}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. The machine-checked and independently rerun computations are documented separately from the written proof. This is an unrefereed research preprint; AI critique does not constitute formal peer review.
+
+\begin{thebibliography}{9}
+\bibitem{openai} OpenAI. \emph{Simultaneous adelic comparison and arithmetic tensor geometry}. Preprint, 14 December 2026. \url{https://github.com/openai/math}. Definition 1.2, Theorem A.3, and introduction.
+\bibitem{duchet} L. Duchet-Annez. \emph{Adelic comparison for a placed weighted W tensor}. Preprint, hexagon:2612.04968v1, 2026. \url{https://hexagonmath.org/pdf/2612.04968v1}.
+\bibitem{behrend} F. A. Behrend. On sets of integers which contain no three terms in arithmetical progression. \emph{Proc. Natl. Acad. Sci. USA} 32 (1946), 331--332. \url{https://doi.org/10.1073/pnas.32.12.331}.
+\bibitem{strassen} V. Strassen. Relative bilinear complexity and matrix multiplication. \emph{J. Reine Angew. Math.} 375/376 (1987), 406--443.
+\bibitem{wigderson} A. Wigderson and J. Zuiddam. \emph{Asymptotic spectra: theory, applications and extensions}. 2025, Theorem 4.22. \url{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}.
+\bibitem{subrankgap} M. Christandl, F. Gesmundo and J. Zuiddam. A gap in the subrank of tensors. \emph{SIAM J. Appl. Algebra Geometry}, 2023. \url{https://doi.org/10.1137/22M1543276}. See arXiv:2212.01668v2, Theorem 6.1.
+\bibitem{hardy} G. H. Hardy and E. M. Wright. \emph{An Introduction to the Theory of Numbers}. Sixth edition, Oxford University Press, 2008. Prime counting and unique factorization.
+\bibitem{hoeffding} W. Hoeffding. Probability inequalities for sums of bounded random variables. \emph{J. Amer. Statist. Assoc.} 58 (1963), 13--30. \url{https://doi.org/10.1080/01621459.1963.10500830}.
+\end{thebibliography}
+\end{document}
