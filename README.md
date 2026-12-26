@@ -1,6 +1,8 @@
 # Sharp adelic stability and cut-invisible arithmetic gaps
 
-**Ali Reza Motavalli** · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X) · Unrefereed preprint · 25 December 2026
+**Revision of 26 December 2026.** The scalar, monotonicity and direct-sum rules are in Definition 1.2(i)–(iii) of the [14 December comparison paper](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026). Theorem 1.3 supplies the simultaneous comparison. This corrects the locator in the text and bibliography.
+
+**Ali Reza Motavalli** · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X) · Unrefereed preprint · 26 December 2026
 
 [Read the paper (PDF)](AdelicStability.pdf) · [LaTeX source](AdelicStability.tex) · [Reproducibility archive](AdelicStability-source-and-checks.zip) · [Verification scope](VERIFICATION.md)
 
@@ -18,6 +20,12 @@ The source-only archive contains the exact LaTeX source, 33 Lean 4.28.0 modules,
 
 ## Contribution and disclosure
 
-The author contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. The machine-checked and independently rerun computations are documented separately from the written proof.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+**AI assistance.**  OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. The machine-checked and independently rerun computations are documented separately from the written proof.
 
 Original material is licensed under CC BY 4.0; external dependencies retain their own licenses. See [LICENSE](LICENSE).
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
