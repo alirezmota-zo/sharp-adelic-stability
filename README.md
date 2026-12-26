@@ -1,6 +1,8 @@
 # Sharp adelic stability and cut-invisible arithmetic gaps
 
-**Revision of 26 December 2026.** The scalar, monotonicity and direct-sum rules are in Definition 1.2(i)–(iii) of the [14 December comparison paper](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026). Theorem 1.3 supplies the simultaneous comparison. This corrects the locator in the text and bibliography.
+**Revision of 26 December 2026.** The proof of Theorem 9.2 cites the coordinate restriction attributed to Strassen in [Alman and Błasiok, Theorem 15 and §3.6](https://doi.org/10.4230/LIPIcs.CCC.2023.16). The progression-free set comes from Behrend. The proof then applies the zero–one maps over the integers and accounts separately for valuations and allocations across word types.
+
+The scalar, monotonicity and direct-sum rules are in Definition 1.2(i)–(iii) of the [14 December comparison paper](https://github.com/openai/math/tree/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026). Theorem 1.3 supplies the simultaneous comparison. This corrects the locator in the text and bibliography.
 
 **Ali Reza Motavalli** · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X) · Unrefereed preprint · 26 December 2026
 
